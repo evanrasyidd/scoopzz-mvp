@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SCOOPZZ! — Global Styles
+   ============================================================ */
+
+:root {
+  --pink-punch:     #FF3EA5;
+  --electric-lemon: #FFE135;
+  --spearmint:      #3DFFC0;
+  --midnight:       #1A1A2E;
+  --ice-white:      #FAFAFA;
+}
+
+/* ── Base Reset ────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--ice-white);
+  color: var(--midnight);
+  font-family: var(--font-nunito), 'Nunito', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-bebas-neue), 'Bebas Neue', cursive;
+  letter-spacing: 0.02em;
+}
+
+h1, h2, h3 { line-height: 1.1; }
+
+/* ── Selection ─────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--pink-punch);
+  color: #ffffff;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ice-white); }
+::-webkit-scrollbar-thumb { background: var(--pink-punch); border-radius: 99px; }
+
+/* ── Focus ─────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--pink-punch);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--pink-punch);
+  color: #ffffff;
+  font-family: var(--font-nunito), sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); opacity: 1; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--pink-punch);
+  font-family: var(--font-nunito), sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 5px;
+  border: 2px solid var(--pink-punch);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-secondary:hover { background-color: var(--pink-punch); color: #ffffff; transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--midnight);
+  font-family: var(--font-nunito), sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 5px;
+  border: 1px solid var(--midnight);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-ghost:hover { background-color: var(--midnight); color: var(--ice-white); }
+
+/* ── Section colors ────────────────────────────────────────── */
+
+.section-pink    { background-color: var(--pink-punch);     color: #ffffff; }
+.section-lemon   { background-color: var(--electric-lemon); color: var(--midnight); }
+.section-mint    { background-color: var(--spearmint);      color: var(--midnight); }
+.section-midnight{ background-color: var(--midnight);       color: var(--ice-white); }
+
+/* ── Card ──────────────────────────────────────────────────── */
+
+.card {
+  background-color: #ffffff;
+  border: 0.5px solid #E0E0E0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── Horizontal scroll ─────────────────────────────────────── */
+
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar { display: none; }
+
+/* ── Hide scrollbar utility ────────────────────────────────── */
+
+.scrollbar-hide { scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
