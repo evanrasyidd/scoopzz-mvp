@@ -18,7 +18,7 @@ interface SearchBarProps {
 export default function SearchBar({
   value,
   onChange,
-  placeholder = 'Search flavors…',
+  placeholder = 'Cari rasa…',
   className,
 }: SearchBarProps) {
   const [localValue, setLocalValue] = useState(value)
@@ -55,7 +55,7 @@ export default function SearchBar({
     <div className={cn('relative w-full max-w-xs', className)}>
       <Search
         size={15}
-        className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1A1A2E]/35 pointer-events-none"
+        className="absolute left-3 top-1/2 -translate-y-1/2 text-[#191512]/55 pointer-events-none"
       />
       <input
         type="search"
@@ -63,21 +63,21 @@ export default function SearchBar({
         onChange={handleChange}
         placeholder={placeholder}
         className={cn(
-          'w-full h-9 pl-9 pr-8 rounded-[5px]',
-          'font-nunito text-sm text-[#1A1A2E]',
-          'bg-white border border-[#E0E0E0]',
-          'placeholder:text-[#1A1A2E]/35',
-          'focus:outline-none focus:border-[#FF3EA5] focus:ring-1 focus:ring-[#FF3EA5]/30',
+          'w-full h-9 pl-9 pr-8 rounded-[10px]',
+          'font-sans text-sm text-[#191512]',
+          'bg-white border border-[#D4C9B5]',
+          'placeholder:text-[#191512]/50',
+          'focus:outline-none focus:border-[#F2612F] focus:ring-1 focus:ring-[#F2612F]/30',
           'transition-colors duration-150',
           '[&::-webkit-search-cancel-button]:hidden'
         )}
-        aria-label="Search ice cream flavors"
+        aria-label="Cari rasa es krim"
       />
       {localValue && (
         <button
           onClick={handleClear}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#1A1A2E]/35 hover:text-[#FF3EA5] transition-colors"
-          aria-label="Clear search"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#191512]/55 hover:text-[#F2612F] transition-colors"
+          aria-label="Bersihkan pencarian"
         >
           <X size={14} />
         </button>

@@ -72,7 +72,7 @@ interface FormatTabsProps {
 
 export default function FormatTabs({ selected, onChange }: FormatTabsProps) {
   const tabs: Array<{ id: FormatId | 'all'; label: string; icon?: string }> = [
-    { id: 'all', label: 'All Formats' },
+    { id: 'all', label: 'Semua Format' },
     ...FORMATS.map((f) => ({ id: f.id, label: f.name, icon: f.icon })),
   ]
 
@@ -91,11 +91,11 @@ export default function FormatTabs({ selected, onChange }: FormatTabsProps) {
             whileTap={{ scale: 0.95 }}
             className={cn(
               'flex-shrink-0 flex items-center gap-1.5',
-              'font-nunito font-[700] text-xs px-3 py-1.5 rounded-[5px]',
+              'font-sans font-[700] text-xs px-3 py-1.5 rounded-[10px]',
               'border transition-colors duration-150 whitespace-nowrap',
               isActive
-                ? 'bg-[#1A1A2E] border-[#1A1A2E] text-[#FFE135]'
-                : 'bg-white border-[#E0E0E0] text-[#1A1A2E]/55 hover:border-[#1A1A2E] hover:text-[#1A1A2E]'
+                ? 'bg-[#191512] border-[#191512] text-[#E7C44D]'
+                : 'bg-white border-[#D4C9B5] text-[#191512]/55 hover:border-[#191512] hover:text-[#191512]'
             )}
             aria-pressed={isActive}
           >

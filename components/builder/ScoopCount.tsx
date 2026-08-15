@@ -10,15 +10,15 @@ import { SCOOP_PRICES } from '@/types/product'
 import type { ScoopCount } from '@/types/product'
 
 const OPTIONS: { count: ScoopCount; label: string; tagline: string }[] = [
-  { count: 1, label: 'Single',  tagline: 'Keep it clean.' },
-  { count: 2, label: 'Double',  tagline: 'A solid choice.' },
-  { count: 3, label: 'Triple',  tagline: 'Go all in.' },
+  { count: 1, label: 'Single',  tagline: 'Pas buat pelan-pelan.' },
+  { count: 2, label: 'Double',  tagline: 'Pilihan paling aman.' },
+  { count: 3, label: 'Triple',  tagline: 'Yaudah gas aja.' },
 ]
 
 // Visual scoop stack
 function ScoopStack({ count, active }: { count: ScoopCount; active: boolean }) {
-  const color = active ? '#FF3EA5' : '#E0E0E0'
-  const highlight = active ? '#FF6BBF' : '#EBEBEB'
+  const color = active ? '#F2612F' : '#D4C9B5'
+  const highlight = active ? '#E8557E' : '#EDE4D2'
 
   const scoops = Array.from({ length: count })
 
@@ -56,7 +56,7 @@ function ScoopStack({ count, active }: { count: ScoopCount; active: boolean }) {
         style={{
           borderLeft: '16px solid transparent',
           borderRight: '16px solid transparent',
-          borderTop: `28px solid ${active ? '#FFE135' : '#E8E8E8'}`,
+          borderTop: `28px solid ${active ? '#E7C44D' : '#D4C9B5'}`,
         }}
       />
     </div>
@@ -77,11 +77,11 @@ export default function ScoopCount({
   return (
     <div className="space-y-5">
       <div className="space-y-1">
-        <h2 className="font-display text-[36px] sm:text-[44px] text-[#1A1A2E] leading-none">
-          HOW MANY SCOOPS?
+        <h2 className="font-display text-[36px] sm:text-[44px] text-[#191512] leading-none">
+          MAU BERAPA SCOOP?
         </h2>
-        <p className="font-nunito text-sm text-[#1A1A2E]/50">
-          Each scoop slot = one flavor of your choice.
+        <p className="font-sans text-sm text-[#191512]/70">
+          Tiap scoop bisa diisi rasa yang beda.
         </p>
       </div>
 
@@ -96,10 +96,10 @@ export default function ScoopCount({
               onClick={() => onSelect(count)}
               whileTap={{ scale: 0.95 }}
               className={cn(
-                'relative flex flex-col items-center gap-3 py-5 px-3 rounded-[12px] border-2 transition-colors duration-150',
+                'relative flex flex-col items-center gap-3 py-5 px-3 rounded-[16px] border-2 transition-colors duration-150',
                 isSelected
-                  ? 'border-[#FF3EA5] bg-[#FF3EA5]/5'
-                  : 'border-[#E0E0E0] bg-white hover:border-[#FF3EA5]/40'
+                  ? 'border-[#F2612F] bg-[#F2612F]/5'
+                  : 'border-[#D4C9B5] bg-white hover:border-[#F2612F]/40'
               )}
               aria-pressed={isSelected}
             >
@@ -109,15 +109,15 @@ export default function ScoopCount({
               {/* Label */}
               <div className="text-center space-y-0.5">
                 <p className={cn(
-                  'font-nunito font-[800] text-base',
-                  isSelected ? 'text-[#FF3EA5]' : 'text-[#1A1A2E]'
+                  'font-sans font-[800] text-base',
+                  isSelected ? 'text-[#F2612F]' : 'text-[#191512]'
                 )}>
                   {label}
                 </p>
-                <p className="font-nunito font-[800] text-sm text-[#1A1A2E]/55">
+                <p className="font-sans font-[800] text-sm text-[#191512]/80">
                   {formatPrice(price)}
                 </p>
-                <p className="font-nunito text-[11px] text-[#1A1A2E]/35 italic">
+                <p className="font-sans text-[11px] text-[#191512]/55 italic">
                   {tagline}
                 </p>
               </div>
@@ -126,7 +126,7 @@ export default function ScoopCount({
               {isSelected && (
                 <motion.div
                   layoutId="scoop-selected-ring"
-                  className="absolute -inset-0.5 rounded-[13px] border-2 border-[#FF3EA5] pointer-events-none"
+                  className="absolute -inset-0.5 rounded-[16px] border-2 border-[#F2612F] pointer-events-none"
                   transition={{ duration: 0.2 }}
                 />
               )}
@@ -136,8 +136,8 @@ export default function ScoopCount({
       </div>
 
       {/* Price note */}
-      <p className="font-nunito text-xs text-[#1A1A2E]/40">
-        Price includes format. Toppings are extra.
+      <p className="font-sans text-xs text-[#191512]/60">
+        Harga sudah termasuk format pilihan. Topping dihitung tambahan.
       </p>
     </div>
   )

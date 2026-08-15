@@ -74,7 +74,7 @@ export default function POSPage() {
 
   return (
     // Override the admin layout's padding — POS is fullscreen
-    <div className="h-[calc(100vh-48px)] flex flex-col overflow-hidden bg-[#F5F5F5]">
+    <div className="h-[calc(100vh-48px)] flex flex-col overflow-hidden bg-[#EDE7DC]">
       {/* POS Header */}
       <POSHeader itemCount={itemCount} subtotal={subtotal} />
 

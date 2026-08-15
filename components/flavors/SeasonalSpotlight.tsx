@@ -20,7 +20,7 @@ export default function SeasonalSpotlight({ flavors }: SeasonalSpotlightProps) {
   return (
     <section
       className="py-12 sm:py-14 overflow-hidden"
-      style={{ backgroundColor: '#FF8C42' }}
+      style={{ backgroundColor: '#C4783C' }}
       aria-labelledby="seasonal-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,27 +33,27 @@ export default function SeasonalSpotlight({ flavors }: SeasonalSpotlightProps) {
             transition={{ duration: 0.5 }}
             className="space-y-4"
           >
-            <span className="inline-flex items-center gap-1.5 font-nunito font-[800] text-[11px] uppercase tracking-widest bg-white/20 text-white px-3 py-1.5 rounded-[3px]">
+            <span className="inline-flex items-center gap-1.5 font-sans font-[800] text-[11px] uppercase tracking-widest bg-white/20 text-white px-3 py-1.5 rounded-[8px]">
               <Sparkles size={11} strokeWidth={2.5} />
-              Limited Time Only
+              Hanya Untuk Waktu Terbatas
             </span>
 
             <h2
               id="seasonal-heading"
               className="font-display text-[52px] sm:text-[60px] text-white leading-none"
             >
-              SEASONAL
+              SOROTAN
               <br />
-              SPOTLIGHT
+              MUSIMAN
             </h2>
 
-            <p className="font-nunito text-white/80 text-base leading-relaxed max-w-sm">
-              These flavors are here for a limited time — rotate with the seasons, gone
-              before you know it. Grab 'em while you can.
+            <p className="font-sans text-white/80 text-base leading-relaxed max-w-sm">
+              Rasa ini cuma ada dalam waktu terbatas — ganti mengikuti musim, hilang
+              sebelum kamu sadar. Ambil selagi ada.
             </p>
 
-            <p className="font-nunito font-[700] text-xs text-white/60 uppercase tracking-widest">
-              {flavors.length} special flavor{flavors.length > 1 ? 's' : ''} available now
+            <p className="font-sans font-[700] text-xs text-white/60 uppercase tracking-widest">
+              {flavors.length} rasa spesial tersedia sekarang
             </p>
           </motion.div>
 

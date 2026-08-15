@@ -38,25 +38,25 @@ export default function SeasonalManager({
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Sparkles size={16} className="text-[#FF8C42]" />
-          <h3 className="font-nunito font-[800] text-sm text-[#1A1A2E]">
-            Seasonal Spotlight
+          <Sparkles size={16} className="text-[#C4783C]" />
+          <h3 className="font-sans font-[800] text-sm text-[#191512]">
+            Sorotan Musiman
           </h3>
-          <span className="font-nunito font-[800] text-[11px] bg-[#FF8C42]/15 text-[#FF8C42] px-2 py-0.5 rounded-[99px]">
-            {seasonal.length} active
+          <span className="font-sans font-[800] text-[11px] bg-[#C4783C]/15 text-[#C4783C] px-2 py-0.5 rounded-[99px]">
+            {seasonal.length} aktif
           </span>
         </div>
         <button
           onClick={() => setAdding((v) => !v)}
           className={cn(
-            'flex items-center gap-1.5 font-nunito font-[700] text-xs px-3 py-1.5 rounded-[5px] border transition-colors',
+            'flex items-center gap-1.5 font-sans font-[700] text-xs px-3 py-1.5 rounded-[10px] border transition-colors',
             adding
-              ? 'bg-[#1A1A2E] border-[#1A1A2E] text-white'
-              : 'bg-white border-[#E0E0E0] text-[#1A1A2E] hover:border-[#FF8C42] hover:text-[#FF8C42]'
+              ? 'bg-[#191512] border-[#191512] text-white'
+              : 'bg-white border-[#D4C9B5] text-[#191512] hover:border-[#C4783C] hover:text-[#C4783C]'
           )}
         >
           <Plus size={12} strokeWidth={3} />
-          Add Seasonal
+          Tambah Musiman
         </button>
       </div>
 
@@ -66,17 +66,17 @@ export default function SeasonalManager({
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="bg-[#FFF8F0] border border-[#FF8C42]/30 rounded-[10px] p-3 space-y-2"
+          className="bg-[#FFF8F0] border border-[#C4783C]/30 rounded-[14px] p-3 space-y-2"
         >
-          <p className="font-nunito font-[700] text-xs text-[#FF8C42]">
-            Select a flavor to add to Seasonal Spotlight:
+          <p className="font-sans font-[700] text-xs text-[#C4783C]">
+            Pilih rasa buat ditambah ke Sorotan Musiman:
           </p>
-          <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+          <div data-lenis-prevent className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto scrollbar-thin">
             {addableFlavors.map((f) => (
               <button
                 key={f.id}
                 onClick={() => { onAdd(f.id); setAdding(false) }}
-                className="font-nunito font-[700] text-xs px-3 py-1.5 rounded-[99px] bg-white border border-[#E0E0E0] text-[#1A1A2E] hover:border-[#FF8C42] hover:text-[#FF8C42] transition-colors flex items-center gap-1.5"
+                className="font-sans font-[700] text-xs px-3 py-1.5 rounded-[99px] bg-white border border-[#D4C9B5] text-[#191512] hover:border-[#C4783C] hover:text-[#C4783C] transition-colors flex items-center gap-1.5"
               >
                 <span
                   className="w-2 h-2 rounded-full"
@@ -86,8 +86,8 @@ export default function SeasonalManager({
               </button>
             ))}
             {addableFlavors.length === 0 && (
-              <p className="font-nunito text-xs text-[#1A1A2E]/40 py-2">
-                All flavors already in seasonal spotlight.
+              <p className="font-sans text-xs text-[#191512]/70 py-2">
+                Semua rasa sudah masuk sorotan musiman.
               </p>
             )}
           </div>
@@ -96,8 +96,8 @@ export default function SeasonalManager({
 
       {/* Current seasonal */}
       {seasonalFlavors.length === 0 ? (
-        <p className="font-nunito text-sm text-[#1A1A2E]/40 italic py-2">
-          No seasonal flavors active. Add one above.
+        <p className="font-sans text-sm text-[#191512]/70 italic py-2">
+          Belum ada rasa musiman aktif. Tambah dari atas.
         </p>
       ) : (
         <div className="flex flex-wrap gap-2">
@@ -117,13 +117,13 @@ export default function SeasonalManager({
                   className="w-2 h-2 rounded-full flex-shrink-0"
                   style={{ backgroundColor: color }}
                 />
-                <span className="font-nunito font-[700] text-sm text-[#1A1A2E]">
+                <span className="font-sans font-[700] text-sm text-[#191512]">
                   {flavor.name}
                 </span>
                 <button
                   onClick={() => onRemove(flavor.id)}
-                  className="w-5 h-5 rounded-full flex items-center justify-center text-[#1A1A2E]/30 hover:text-[#FF3EA5] hover:bg-[#FF3EA5]/10 transition-colors"
-                  aria-label={`Remove ${flavor.name} from seasonal`}
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-[#191512]/60 hover:text-[#F2612F] hover:bg-[#F2612F]/10 transition-colors"
+                  aria-label={`Hapus ${flavor.name} dari musiman`}
                 >
                   <X size={11} />
                 </button>

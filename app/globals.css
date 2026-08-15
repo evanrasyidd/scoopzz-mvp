@@ -3,15 +3,22 @@
 @tailwind utilities;
 
 /* ============================================================
-   SCOOPZZ! — Global Styles
+   SCOOPZZ! — Global Styles · Grunge Street / Sticker Bomb
    ============================================================ */
 
 :root {
-  --pink-punch:     #FF3EA5;
-  --electric-lemon: #FFE135;
-  --spearmint:      #3DFFC0;
-  --midnight:       #1A1A2E;
-  --ice-white:      #FAFAFA;
+  --paper:       #EDE7DC;
+  --paper-light: #F7F2E9;
+  --ink:         #191512;
+  --ink-soft:    #3A342C;
+  --rust:        #D6472B;
+  --orange:      #F2612F;
+  --pink:        #E8557E;
+  --lime:        #B9C849;
+  --blue:        #3A62B4;
+  --purple:      #7A5AA8;
+  --yellow:      #E7C44D;
+  --edge:        #D4C9B5;
 }
 
 /* ── Base Reset ────────────────────────────────────────────── */
@@ -27,68 +34,101 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body {
-  background-color: var(--ice-white);
-  color: var(--midnight);
-  font-family: var(--font-nunito), 'Nunito', sans-serif;
-  font-size: 15px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 /* ── Typography ────────────────────────────────────────────── */
 
 .font-display {
-  font-family: var(--font-bebas-neue), 'Bebas Neue', cursive;
-  letter-spacing: 0.02em;
+  font-family: var(--font-anton), 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-weight: 400;
 }
 
-h1, h2, h3 { line-height: 1.1; }
+.font-marker {
+  font-family: var(--font-permanent-marker), 'Permanent Marker', cursive;
+  font-weight: 400;
+  text-transform: none;
+}
+
+h1, h2, h3 { line-height: 1.02; }
+h1, h2 { text-wrap: balance; }
 
 /* ── Selection ─────────────────────────────────────────────── */
 
 ::selection {
-  background-color: var(--pink-punch);
-  color: #ffffff;
+  background-color: var(--orange);
+  color: var(--paper-light);
 }
 
 /* ── Scrollbar ─────────────────────────────────────────────── */
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--ice-white); }
-::-webkit-scrollbar-thumb { background: var(--pink-punch); border-radius: 99px; }
+/* Global scrollbar — slim + subtle so it doesn't compete with the
+   content. Width is kept usable for trackpads/pointers. */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink-soft); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+html { scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
 
 /* ── Focus ─────────────────────────────────────────────────── */
 
 :focus-visible {
-  outline: 2px solid var(--pink-punch);
-  outline-offset: 3px;
-  border-radius: 3px;
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-/* ── Buttons ───────────────────────────────────────────────── */
+/* ── Buttons — chunky, sticker-y, hard shadow ──────────────── */
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--pink-punch);
-  color: #ffffff;
-  font-family: var(--font-nunito), sans-serif;
-  font-weight: 800;
-  font-size: 0.875rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: 5px;
+  background-color: var(--ink);
+  color: var(--paper-light);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
   border: none;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: 4px 4px 0 var(--orange);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-.btn-primary:active { transform: translateY(0); opacity: 1; }
+.btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--orange);
+}
+.btn-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--orange);
+}
 
 .btn-secondary {
   display: inline-flex;
@@ -96,19 +136,30 @@ h1, h2, h3 { line-height: 1.1; }
   justify-content: center;
   gap: 0.5rem;
   background-color: transparent;
-  color: var(--pink-punch);
-  font-family: var(--font-nunito), sans-serif;
-  font-weight: 800;
-  font-size: 0.875rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: 5px;
-  border: 2px solid var(--pink-punch);
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
-.btn-secondary:hover { background-color: var(--pink-punch); color: #ffffff; transform: translateY(-1px); }
+.btn-secondary:hover {
+  background-color: var(--ink);
+  color: var(--paper-light);
+  transform: translate(-1px, -1px);
+}
+.btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
 
 .btn-ghost {
   display: inline-flex;
@@ -116,34 +167,152 @@ h1, h2, h3 { line-height: 1.1; }
   justify-content: center;
   gap: 0.5rem;
   background-color: transparent;
-  color: var(--midnight);
-  font-family: var(--font-nunito), sans-serif;
+  color: var(--paper-light);
+  font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 700;
-  font-size: 0.875rem;
-  padding: 0.625rem 1.25rem;
-  border-radius: 5px;
-  border: 1px solid var(--midnight);
+  font-size: 0.9rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+  border: 3px solid var(--paper-light);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: 4px 4px 0 rgba(247, 242, 233, 0.4);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
-.btn-ghost:hover { background-color: var(--midnight); color: var(--ice-white); }
+.btn-ghost:hover {
+  background-color: rgba(247, 242, 233, 0.12);
+  transform: translate(-1px, -1px);
+}
+
+.btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--paper-light);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+  border: 3px solid var(--yellow);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 var(--yellow);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn-ghost-light:hover {
+  background-color: var(--yellow);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+}
 
 /* ── Section colors ────────────────────────────────────────── */
 
-.section-pink    { background-color: var(--pink-punch);     color: #ffffff; }
-.section-lemon   { background-color: var(--electric-lemon); color: var(--midnight); }
-.section-mint    { background-color: var(--spearmint);      color: var(--midnight); }
-.section-midnight{ background-color: var(--midnight);       color: var(--ice-white); }
+.section-ink    { background-color: var(--ink);      color: var(--paper-light); }
+.section-orange { background-color: var(--orange);   color: var(--ink); }
+.section-yellow { background-color: var(--yellow);   color: var(--ink); }
+.section-pink   { background-color: var(--pink);     color: var(--ink); }
+.section-lime   { background-color: var(--lime);     color: var(--ink); }
 
-/* ── Card ──────────────────────────────────────────────────── */
+/* ── Card — torn sticker with hard shadow ──────────────────── */
 
 .card {
-  background-color: #ffffff;
-  border: 0.5px solid #E0E0E0;
-  border-radius: 12px;
+  background-color: var(--paper-light);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
   overflow: hidden;
+}
+
+/* ── Outlined display text (type variety) ───────────────── */
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--ink);
+}
+.text-outline-paper {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--paper-light);
+}
+@media (min-width: 640px) {
+  .text-outline { -webkit-text-stroke-width: 3px; }
+  .text-outline-paper { -webkit-text-stroke-width: 3px; }
+}
+
+/* ── Ticket / receipt card ──────────────────────────────── */
+
+.ticket {
+  background-color: var(--paper-light);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+}
+
+/* ── Rubber stamp ──────────────────────────────────────────── */
+
+.stamp {
+  display: inline-block;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  border: 3px solid var(--rust);
+  border-radius: 10px;
+  padding: 0.3rem 0.7rem;
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+/* ── Tape strip ────────────────────────────────────────────── */
+
+.tape {
+  position: absolute;
+  width: 5rem;
+  height: 1.4rem;
+  background-color: rgba(231, 196, 77, 0.55);
+  box-shadow: 0 1px 2px rgba(25, 21, 18, 0.12);
+}
+
+/* ── Halftone dots ─────────────────────────────────────────── */
+
+.halftone {
+  background-image: radial-gradient(rgba(25, 21, 18, 0.16) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* ── Grain texture ─────────────────────────────────────────── */
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* ── Torn paper edge ───────────────────────────────────────── */
+
+.torn-top::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: inherit;
+  clip-path: polygon(0 0, 4% 100%, 9% 30%, 15% 90%, 22% 40%, 30% 100%, 38% 20%, 46% 85%, 54% 35%, 61% 95%, 70% 45%, 78% 100%, 86% 25%, 94% 80%, 100% 10%);
 }
 
 /* ── Horizontal scroll ─────────────────────────────────────── */
@@ -155,7 +324,27 @@ h1, h2, h3 { line-height: 1.1; }
 }
 .scroll-x::-webkit-scrollbar { display: none; }
 
-/* ── Hide scrollbar utility ────────────────────────────────── */
-
 .scrollbar-hide { scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* Thin scrollbar — subtle, small, used on inner scroll containers
+   (dropdowns, receipts, POS panes) so they don't compete with the
+   chunky global scrollbar. */
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+.scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 99px;
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

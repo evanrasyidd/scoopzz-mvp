@@ -1,110 +1,77 @@
 'use client'
 
 // ============================================================
-// SCOOPZZ! — Scoopy Spotlight
+// SCOOPZZ! — What We Stand For
 // ============================================================
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import ScoopyMascot from '@/components/shared/ScoopyMascot'
+import { motion } from 'framer-motion'
+import { Wheat, Leaf, FlaskConical } from 'lucide-react'
 
-type Pose = 'wave' | 'celebrate' | 'sad' | 'default'
-
-const POSES: { pose: Pose; label: string; desc: string }[] = [
-  { pose: 'wave',      label: 'Wave',      desc: 'Greeting customers at the door.' },
-  { pose: 'celebrate', label: 'Celebrate', desc: 'When your order is confirmed!' },
-  { pose: 'sad',       label: 'Sad',       desc: 'When your fave flavor is sold out...' },
-  { pose: 'default',   label: 'Chill',     desc: 'Just vibing with a cone.' },
+const PILLARS = [
+  {
+    icon: <Wheat size={22} />,
+    title: 'Bahan Asli',
+    desc: 'Buah asli, butter asli, cream asli. Kalau nggak tahan disimpen di dapur kamu, nggak masuk batch kami.',
+  },
+  {
+    icon: <Leaf size={22} />,
+    title: 'Lokal Dulu',
+    desc: 'Mangga dari petani lokal, kelapa dari Nusantara, pandan yang tumbuh dekat dari sini. Dukung produsen, bukan impor.',
+  },
+  {
+    icon: <FlaskConical size={22} />,
+    title: 'Nggak Ada Rasa Boring',
+    desc: 'Corn + Cheese, Salted Egg Yolk, Ube Coconut. Kami uji kombinasi aneh biar kamu nggak pernah puas sama vanilla polos.',
+  },
 ]
 
 export default function ScoopySpotlight() {
-  const [activePose, setActivePose] = useState<Pose>('wave')
-
   return (
-    <section className="bg-[#1A1A2E] py-16 sm:py-20 overflow-hidden" aria-labelledby="scoopy-heading">
+    <section className="bg-[#191512] py-16 sm:py-20 overflow-hidden" aria-labelledby="principles-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          {/* Left — copy */}
-          <div className="space-y-6">
-            <div>
-              <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#3DFFC0] mb-2">
-                Meet the Mascot
-              </p>
-              <h2
-                id="scoopy-heading"
-                className="font-display text-[48px] sm:text-[60px] text-[#FAFAFA] leading-none"
-              >
-                HEY,
-                <br />
-                I'M{' '}
-                <span className="text-[#FF3EA5]">SCOOPY!</span>
-              </h2>
-            </div>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="max-w-xl mb-12"
+        >
+          <p className="font-sans font-[800] text-xs uppercase tracking-widest text-[#E8557E] mb-2">
+            Prinsip Kita
+          </p>
+          <h2
+            id="principles-heading"
+            className="font-display text-[44px] sm:text-[56px] text-[#EDE7DC] leading-none"
+          >
+            STANDAR
+            <br />
+            SCOOP
+          </h2>
+        </motion.div>
 
-            <p className="font-nunito text-white/60 text-[15px] leading-relaxed max-w-md">
-              SCOOPZZ!'s official mascot. I'm a scoop of ice cream with a cone for
-              a body and way too much personality. I'm on every page, in every mood,
-              and I absolutely will judge you if you order anything less than double scoop.
-            </p>
-
-            {/* Pose switcher */}
-            <div className="space-y-3">
-              <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-white/30">
-                Click to see my moods
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {POSES.map(({ pose, label }) => (
-                  <button
-                    key={pose}
-                    onClick={() => setActivePose(pose)}
-                    className={`font-nunito font-[800] text-xs px-3.5 py-2 rounded-[99px] border transition-colors ${
-                      activePose === pose
-                        ? 'bg-[#FF3EA5] border-[#FF3EA5] text-white'
-                        : 'border-white/20 text-white/50 hover:border-white/40 hover:text-white'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+        {/* Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {PILLARS.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: i * 0.12 }}
+              className="border-t-2 border-[#F2612F] pt-6"
+            >
+              <div className="w-11 h-11 rounded-full bg-[#F2612F]/20 text-[#E7C44D] flex items-center justify-center mb-4">
+                {p.icon}
               </div>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={activePose}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  className="font-nunito text-sm text-white/45 italic"
-                >
-                  "{POSES.find((p) => p.pose === activePose)?.desc}"
-                </motion.p>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Right — animated mascot */}
-          <div className="flex justify-center lg:justify-end">
-            <div className="relative">
-              {/* Glow */}
-              <div
-                className="absolute inset-0 rounded-full scale-[0.6] translate-y-12 opacity-40"
-                style={{
-                  background: 'radial-gradient(circle, #FF3EA5 0%, transparent 70%)',
-                  filter: 'blur(24px)',
-                }}
-              />
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activePose}
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <ScoopyMascot pose={activePose} size={240} animate />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+              <h3 className="font-display text-[26px] text-[#EDE7DC] mb-2">
+                {p.title}
+              </h3>
+              <p className="font-sans text-sm text-white/60 leading-relaxed">
+                {p.desc}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

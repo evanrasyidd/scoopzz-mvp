@@ -17,8 +17,8 @@ function CupDoubleScoop({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 120" className="w-full h-full">
       {/* Cup */}
-      <path d="M34 64 L40 100 Q40 106 46 106 L74 106 Q80 106 80 100 L86 64 Z" fill="#1A1A2E" opacity="0.08" />
-      <path d="M34 64 L40 100 Q40 106 46 106 L74 106 Q80 106 80 100 L86 64" stroke="#1A1A2E" strokeOpacity="0.15" strokeWidth="1.5" fill="none" />
+      <path d="M34 64 L40 100 Q40 106 46 106 L74 106 Q80 106 80 100 L86 64 Z" fill="#191512" opacity="0.08" />
+      <path d="M34 64 L40 100 Q40 106 46 106 L74 106 Q80 106 80 100 L86 64" stroke="#191512" strokeOpacity="0.15" strokeWidth="1.5" fill="none" />
       {/* Bottom scoop */}
       <circle cx="60" cy="58" r="22" fill={color} opacity="0.55" />
       {/* Top scoop */}
@@ -35,9 +35,9 @@ function ConeSwirl({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 120" className="w-full h-full">
       {/* Cone */}
-      <path d="M42 70 L60 104 L78 70 Z" fill="#FFE135" />
-      <line x1="50" y1="76" x2="64" y2="96" stroke="#E8C800" strokeWidth="1" opacity="0.5" />
-      <line x1="58" y1="74" x2="70" y2="92" stroke="#E8C800" strokeWidth="1" opacity="0.5" />
+      <path d="M42 70 L60 104 L78 70 Z" fill="#E7C44D" />
+      <line x1="50" y1="76" x2="64" y2="96" stroke="#E7C44D" strokeWidth="1" opacity="0.5" />
+      <line x1="58" y1="74" x2="70" y2="92" stroke="#E7C44D" strokeWidth="1" opacity="0.5" />
       {/* Swirl scoop — single soft-serve silhouette */}
       <path
         d="M38 70 C36 52 44 38 54 32 C57 28 60 26 60 26 C60 26 63 28 66 32 C76 38 84 52 82 70 C82 73 78 75 60 75 C42 75 38 73 38 70 Z"
@@ -56,17 +56,17 @@ function SundaeGlass({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 120" className="w-full h-full">
       {/* Glass */}
-      <path d="M36 56 Q36 92 60 92 Q84 92 84 56 L78 40 H42 Z" fill="#1A1A2E" opacity="0.06" />
-      <path d="M36 56 Q36 92 60 92 Q84 92 84 56" stroke="#1A1A2E" strokeOpacity="0.15" strokeWidth="1.5" fill="none" />
-      <line x1="42" y1="40" x2="78" y2="40" stroke="#1A1A2E" strokeOpacity="0.15" strokeWidth="1.5" />
+      <path d="M36 56 Q36 92 60 92 Q84 92 84 56 L78 40 H42 Z" fill="#191512" opacity="0.06" />
+      <path d="M36 56 Q36 92 60 92 Q84 92 84 56" stroke="#191512" strokeOpacity="0.15" strokeWidth="1.5" fill="none" />
+      <line x1="42" y1="40" x2="78" y2="40" stroke="#191512" strokeOpacity="0.15" strokeWidth="1.5" />
       {/* Scoop mound */}
       <ellipse cx="60" cy="42" rx="22" ry="14" fill={color} />
       <ellipse cx="60" cy="33" rx="16" ry="10" fill={color} opacity="0.7" />
       {/* Whip dollop */}
       <ellipse cx="48" cy="36" rx="6" ry="4" fill="white" opacity="0.6" />
       {/* Cherry */}
-      <circle cx="60" cy="22" r="4" fill="#FF3EA5" />
-      <path d="M60 18 Q64 12 68 14" stroke="#1A1A2E" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.4" />
+      <circle cx="60" cy="22" r="4" fill="#F2612F" />
+      <path d="M60 18 Q64 12 68 14" stroke="#191512" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.4" />
     </svg>
   )
 }
@@ -76,8 +76,8 @@ function ScoopFruitChunks({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 120" className="w-full h-full">
       {/* Cone */}
-      <path d="M44 72 L60 102 L76 72 Z" fill="#FFE135" />
-      <line x1="51" y1="78" x2="63" y2="96" stroke="#E8C800" strokeWidth="1" opacity="0.5" />
+      <path d="M44 72 L60 102 L76 72 Z" fill="#E7C44D" />
+      <line x1="51" y1="78" x2="63" y2="96" stroke="#E7C44D" strokeWidth="1" opacity="0.5" />
       {/* Scoop */}
       <circle cx="60" cy="54" r="24" fill={color} />
       {/* Fruit chunks */}

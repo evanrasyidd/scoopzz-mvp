@@ -9,28 +9,28 @@ export const CUSTOM_ORDER_TYPES: CustomOrderType[] = [
     id: 'ice-cream-cake',
     name: 'Ice Cream Cake',
     description:
-      'Custom ice cream cake for birthdays, anniversaries, or any occasion. Choose your flavors, layers, and decorations — we handle the magic.',
+      'Kue es krim custom buat ulang tahun, anniversary, atau momen apa pun. Pilih rasa, lapisan, dan dekorasinya — urusan seru-nya kita yang pegang.',
     startingPrice: 200000,
     leadTimeDays: 2,
-    sizes: ['Small (6")', 'Medium (8")', 'Large (10")'],
+    sizes: ['Kecil (6")', 'Sedang (8")', 'Besar (10")'],
   },
   {
     id: 'scoop-box',
     name: 'Scoop Box',
     description:
-      'Perfect for gatherings, hampers, or gifts. Pre-packed scoops in insulated boxes, pick up ready or delivered.',
+      'Pas buat kumpul-kumpul, hampers, atau hadiah. Scoop siap pakai dalam box berinsulasi, tinggal ambil atau diantar.',
     startingPrice: 180000,
     leadTimeDays: 1,
-    options: ['6 Scoops', '12 Scoops'],
+    options: ['6 Scoop', '12 Scoop'],
   },
   {
     id: 'catering-booth',
     name: 'Catering / Booth',
     description:
-      'Live scooping station for weddings, corporate events, birthdays, or bazaars. We bring the ice cream, you bring the crowd.',
+      'Live scooping station buat wedding, acara korporat, ulang tahun, atau bazar. Kita yang bawa es krimnya, kamu yang bawa keramaiannya.',
     startingPrice: 1500000,
     leadTimeDays: 7,
-    eventTypes: ['Wedding', 'Corporate Event', 'Birthday Party', 'Bazaar / Market'],
+    eventTypes: ['Pernikahan', 'Acara Korporat', 'Ulang Tahun', 'Bazar / Pasar'],
   },
 ]
 

@@ -51,17 +51,17 @@ export default function PaymentMethodSelector({
       <div className="space-y-1">
         <button
           onClick={onBack}
-          className="flex items-center gap-1.5 font-nunito font-[700] text-xs text-[#1A1A2E]/40 hover:text-[#FF3EA5] transition-colors mb-2"
+          className="flex items-center gap-1.5 font-sans font-[700] text-xs text-[#191512]/60 hover:text-[#F2612F] transition-colors mb-2"
         >
           <ArrowLeft size={12} />
           Kembali
         </button>
-        <h2 className="font-display text-[32px] sm:text-[38px] text-[#1A1A2E] leading-none">
+        <h2 className="font-display text-[32px] sm:text-[38px] text-[#191512] leading-none">
           PILIH PEMBAYARAN
         </h2>
-        <p className="font-nunito text-sm text-[#1A1A2E]/50">
+        <p className="font-sans text-sm text-[#191512]/70">
           Total yang harus dibayar:{' '}
-          <strong className="text-[#FF3EA5]">{formatPriceFull(total)}</strong>
+          <strong className="text-[#F2612F]">{formatPriceFull(total)}</strong>
         </p>
       </div>
 
@@ -71,25 +71,25 @@ export default function PaymentMethodSelector({
             key={method.id}
             onClick={() => onConfirm(method.id)}
             whileTap={{ scale: 0.98 }}
-            className="w-full flex items-center gap-4 p-4 rounded-[12px] border-2 border-[#E0E0E0] bg-white hover:border-[#FF3EA5] hover:bg-[#FF3EA5]/3 transition-colors text-left group"
+            className="w-full flex items-center gap-4 p-4 rounded-[16px] border-2 border-[#D4C9B5] bg-white hover:border-[#F2612F] hover:bg-[#F2612F]/3 transition-colors text-left group"
           >
-            <div className="w-11 h-11 rounded-[10px] bg-[#FF3EA5]/10 text-[#FF3EA5] flex items-center justify-center flex-shrink-0 group-hover:bg-[#FF3EA5] group-hover:text-white transition-colors">
+            <div className="w-11 h-11 rounded-[14px] bg-[#F2612F]/10 text-[#F2612F] flex items-center justify-center flex-shrink-0 group-hover:bg-[#F2612F] group-hover:text-white transition-colors">
               {method.icon}
             </div>
             <div className="flex-1">
-              <p className="font-nunito font-[800] text-sm text-[#1A1A2E]">
+              <p className="font-sans font-[800] text-sm text-[#191512]">
                 {method.label}
               </p>
-              <p className="font-nunito text-xs text-[#1A1A2E]/45 mt-0.5">
+              <p className="font-sans text-xs text-[#191512]/65 mt-0.5">
                 {method.desc}
               </p>
             </div>
-            <ArrowRight size={16} className="text-[#1A1A2E]/20 group-hover:text-[#FF3EA5] transition-colors flex-shrink-0" />
+            <ArrowRight size={16} className="text-[#191512]/70 group-hover:text-[#F2612F] transition-colors flex-shrink-0" />
           </motion.button>
         ))}
       </div>
 
-      <p className="font-nunito text-[11px] text-[#1A1A2E]/35 text-center">
+      <p className="font-sans text-[11px] text-[#191512]/55 text-center">
         Ini adalah simulasi pembayaran untuk keperluan demo/portfolio.
       </p>
     </div>

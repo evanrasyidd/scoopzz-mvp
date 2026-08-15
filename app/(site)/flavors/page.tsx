@@ -22,7 +22,7 @@ export default function FlavorsPage() {
   const totalSoldOut   = soldOut.length
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#EDE7DC]">
       {/* Header */}
       <FlavorBoardHeader
         totalAvailable={totalAvailable}
@@ -36,9 +36,9 @@ export default function FlavorsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {totalAvailable === 0 ? (
           <EmptyState
-            title="Board is being updated"
-            description="We're restocking and rotating the board. Check back soon or follow @scoopzz for updates."
-            action={{ label: 'Go to Menu', href: '/menu' }}
+            title="Papan rasa lagi diperbarui"
+            description="Kita lagi restok dan muter-muter papan rasa. Cek lagi nanti, atau follow @scoopzz buat update."
+            action={{ label: 'Lihat Menu', href: '/menu' }}
           />
         ) : (
           <FlavorGrid

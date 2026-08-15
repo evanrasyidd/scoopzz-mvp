@@ -1,153 +1,214 @@
 'use client'
 
 // ============================================================
-// SCOOPZZ! — How It Works Section
+// SCOOPZZ! — How It Works (pinned horizontal glide)
 // ============================================================
 
+import { useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { staggerContainer, staggerItem } from '@/lib/utils'
+import { ArrowRight } from 'lucide-react'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 
 const STEPS = [
   {
-    number: '01',
-    icon: (
-      <svg viewBox="0 0 48 48" width={40} height={40} fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="10" width="32" height="8" rx="3" fill="#FF3EA5" />
-        <rect x="8" y="22" width="20" height="8" rx="3" fill="#FF3EA5" opacity="0.5" />
-        <circle cx="36" cy="34" r="8" fill="#FFE135" />
-        <path d="M33 34l2 2 4-4" stroke="#1A1A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: 'Pick Your Format',
-    description:
-      'Cup, cone, sundae, milkshake, float, affogato, or ice cream sandwich — start by choosing how you want it.',
-    color: '#FF3EA5',
+    num: '01',
+    kicker: 'PILIH FORMAT',
+    title: 'Cup. Cone. Sundae.',
+    desc: 'Milkshake, float, affogato, atau ice cream sandwich — tinggal pilih mau disajikan gimana.',
+    color: '#F2612F',
   },
   {
-    number: '02',
-    icon: (
-      <svg viewBox="0 0 48 48" width={40} height={40} fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Three scoop balls */}
-        <circle cx="16" cy="26" r="9" fill="#3DFFC0" />
-        <circle cx="26" cy="20" r="10" fill="#FF3EA5" />
-        <circle cx="36" cy="26" r="9" fill="#FFE135" />
-        {/* Cone */}
-        <path d="M16 34 L26 46 L36 34 Z" fill="#FFE135" opacity="0.8" />
-      </svg>
-    ),
-    title: 'Build Your Scoop',
-    description:
-      'Choose 1, 2, or 3 scoops. Mix flavors across 5 categories — classic, fruity, indulgent, weird, or seasonal.',
-    color: '#3DFFC0',
+    num: '02',
+    kicker: 'RACIK SCOOP KAMU',
+    title: '1, 2, atau 3 scoop.',
+    desc: 'Campur bebas dari 5 kategori — classic, fruity, indulgent, weird, atau seasonal. Tanpa aturan.',
+    color: '#B9C849',
   },
   {
-    number: '03',
-    icon: (
-      <svg viewBox="0 0 48 48" width={40} height={40} fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Card */}
-        <rect x="6" y="12" width="36" height="26" rx="4" fill="#1A1A2E" />
-        <rect x="6" y="18" width="36" height="5" fill="#FF3EA5" />
-        <rect x="11" y="29" width="14" height="4" rx="2" fill="#FFE135" opacity="0.85" />
-        {/* Checkmark badge */}
-        <circle cx="35" cy="33" r="7" fill="#3DFFC0" />
-        <path d="M32 33l2 2 4-4" stroke="#1A1A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      </svg>
-    ),
-    title: 'Checkout & Bayar',
-    description:
-      'Isi data diri, pilih metode bayar — QRIS, transfer, atau cash. Konfirmasi otomatis, langsung dapat struk!',
-    color: '#FFE135',
+    num: '03',
+    kicker: 'CHECKOUT',
+    title: 'Bayar, selesai.',
+    desc: 'QRIS, transfer, atau cash. Konfirmasi otomatis, langsung dapat struk. Gampang banget.',
+    color: '#3A62B4',
   },
 ]
 
 export default function HowItWorks() {
+  const root = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduced) return
+
+      const track = trackRef.current
+      const section = root.current
+      if (!track || !section) return
+
+      const getDistance = () => track.scrollWidth - window.innerWidth + 60
+
+      const tween = gsap.to(track, {
+        x: () => -getDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${getDistance()}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      // Progress bar
+      gsap.fromTo(
+        '.hiw-bar',
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => `+=${getDistance()}`,
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
+        }
+      )
+
+      // Step number counter that slides in on its own trigger
+      gsap.utils.toArray<HTMLElement>('.hiw-panel').forEach((panel) => {
+        gsap.fromTo(
+          panel.querySelector('.hiw-num'),
+          { autoAlpha: 0, x: 60, rotate: 6 },
+          {
+            autoAlpha: 1,
+            x: 0,
+            rotate: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: 'left 75%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        )
+        gsap.fromTo(
+          panel.querySelector('.hiw-inner'),
+          { autoAlpha: 0, y: 40 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: 'left 60%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        )
+      })
+
+      return () => {
+        tween.scrollTrigger?.kill()
+      }
+    },
+    { scope: root }
+  )
+
   return (
-    <section className="py-16 sm:py-20 bg-[#FAFAFA]" aria-labelledby="how-heading">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12 sm:mb-14"
-        >
-          <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#FF3EA5] mb-2">
-            Super Easy
-          </p>
-          <h2
-            id="how-heading"
-            className="font-display text-[48px] sm:text-[60px] text-[#1A1A2E] leading-none"
-          >
-            HOW TO ORDER
-          </h2>
-        </motion.div>
+    <section ref={root} className="relative bg-[#B9C849] overflow-hidden" aria-labelledby="how-heading">
+      <div className="flex items-center min-h-[100svh]">
+        <div ref={trackRef} className="flex items-stretch gap-8 sm:gap-12 pl-6 sm:pl-14 pr-6 sm:pr-14 will-change-transform">
+          {/* Intro panel */}
+          <div className="w-[80vw] sm:w-[520px] flex flex-col justify-center shrink-0">
+            <p className="inline-block bg-[#191512] text-[#E7C44D] font-mono font-[700] text-[11px] tracking-widest px-3 py-1 rotate-[-1deg] mb-4 w-fit">
+              SUPER EASY
+            </p>
+            <h2 id="how-heading" className="font-display text-[56px] sm:text-[76px] leading-[0.9]">
+              <span className="text-[#191512]">
+                HOW TO
+                <br />
+              </span>
+              <span className="text-outline">
+                ORDER
+              </span>
+            </h2>
+            <p className="font-sans text-[#191512]/80 text-base leading-relaxed max-w-sm mt-5">
+              Tiga langkah antara kamu dan scoop yang sempurna. Geser — lebih cepat
+              dari milih film di Netflix.
+            </p>
 
-        {/* Steps */}
-        <motion.div
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
-        >
-          {STEPS.map((step, i) => (
-            <motion.div
-              key={step.number}
-              variants={staggerItem}
-              className="relative"
-            >
-              {/* Connector line — desktop only */}
-              {i < STEPS.length - 1 && (
-                <div className="hidden md:block absolute top-10 left-[calc(100%_-_16px)] w-full h-px border-t-2 border-dashed border-[#E0E0E0] z-0" />
-              )}
+            <div className="mt-8 h-1.5 w-48 bg-[#191512]/20 overflow-hidden">
+              <div className="hiw-bar h-full w-full bg-[#191512] origin-left" />
+            </div>
+          </div>
 
-              <div className="card p-6 sm:p-8 space-y-4 relative z-10">
-                {/* Step number */}
-                <div className="flex items-center gap-3">
-                  <span
-                    className="font-display text-[40px] leading-none"
-                    style={{ color: step.color }}
-                  >
-                    {step.number}
+          {/* Step panels */}
+          {STEPS.map((step) => (
+            <div key={step.num} className="hiw-panel w-[80vw] sm:w-[460px] shrink-0 flex flex-col justify-center">
+              <div className="hiw-inner relative ticket p-0">
+                {/* Colored ticket band */}
+                <div
+                  className="relative flex items-center justify-between px-6 py-4"
+                  style={{ backgroundColor: step.color, borderBottom: '3px solid var(--ink)' }}
+                >
+                  <span className="font-sans font-[800] text-[11px] uppercase tracking-widest text-[#191512]">
+                    {step.kicker}
                   </span>
-                  <div className="p-2 rounded-[8px] bg-[#FAFAFA]">
-                    {step.icon}
-                  </div>
+                  <span className="hiw-num font-display text-[40px] leading-none text-[#191512]">
+                    {step.num}
+                  </span>
                 </div>
 
-                <div className="space-y-2">
-                  <h3 className="font-nunito font-[800] text-lg text-[#1A1A2E]">
+                {/* Ticket body */}
+                <div className="px-6 py-6">
+                  <h3 className="font-display text-[30px] sm:text-[36px] text-[#191512] leading-[0.95]">
                     {step.title}
                   </h3>
-                  <p className="font-nunito text-sm text-[#1A1A2E]/60 leading-relaxed">
-                    {step.description}
+                  <p className="font-sans text-sm text-[#191512]/75 leading-relaxed mt-3 max-w-sm">
+                    {step.desc}
                   </p>
+
+                  <div className="relative flex items-center justify-center gap-2 mt-6">
+                    {[0, 1, 2].map((n) => (
+                      <span
+                        key={n}
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ backgroundColor: step.color }}
+                      />
+                    ))}
+                  </div>
                 </div>
-
-                {/* Accent bar */}
-                <div
-                  className="h-1 w-12 rounded-full"
-                  style={{ backgroundColor: step.color }}
-                />
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center mt-10 sm:mt-12"
-        >
-          <Link href="/builder" className="btn-primary text-sm px-8 py-3">
-            Start Building Now →
-          </Link>
-        </motion.div>
+          {/* Final CTA panel */}
+          <div className="w-[80vw] sm:w-[500px] shrink-0 flex items-center justify-center">
+            <div className="text-center space-y-6">
+              <span className="inline-block border-2 border-[#D6472B] text-[#D6472B] font-mono font-[700] text-xs tracking-widest px-3 py-1 rotate-[-3deg]">
+                HUNGRY?
+              </span>
+              <p className="font-display text-[44px] sm:text-[56px] text-[#191512] leading-[0.9]">
+                READY FOR
+                <br />
+                YOUR SCOOP?
+              </p>
+              <Link href="/builder" className="btn-primary text-sm px-8 py-3.5">
+                Start Building Now
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

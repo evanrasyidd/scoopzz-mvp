@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
+import { Clock } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { CustomOrderType } from '@/types/product'
 
@@ -43,16 +44,16 @@ function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/50">
+      <label className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/80">
         {label}
-        {required && <span className="text-[#FF3EA5] ml-0.5">*</span>}
+        {required && <span className="text-[#F2612F] ml-0.5">*</span>}
       </label>
       {children}
       {error && (
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-nunito text-xs text-[#FF3EA5]"
+          className="font-sans text-xs text-[#F2612F]"
         >
           {error}
         </motion.p>
@@ -62,11 +63,11 @@ function Field({
 }
 
 const inputClass = cn(
-  'w-full px-3.5 py-2.5 rounded-[8px]',
-  'font-nunito text-sm text-[#1A1A2E]',
-  'bg-white border border-[#E0E0E0]',
-  'placeholder:text-[#1A1A2E]/30',
-  'focus:outline-none focus:border-[#FF3EA5] focus:ring-1 focus:ring-[#FF3EA5]/20',
+  'w-full px-3.5 py-2.5 rounded-[12px]',
+  'font-sans text-sm text-[#191512]',
+  'bg-white border border-[#D4C9B5]',
+  'placeholder:text-[#191512]/45',
+  'focus:outline-none focus:border-[#F2612F] focus:ring-1 focus:ring-[#F2612F]/20',
   'transition-colors'
 )
 
@@ -104,7 +105,7 @@ export default function CustomOrderForm({
             {...register('customerName')}
             type="text"
             placeholder="e.g. Aldi Santoso"
-            className={cn(inputClass, errors.customerName && 'border-[#FF3EA5]')}
+            className={cn(inputClass, errors.customerName && 'border-[#F2612F]')}
           />
         </Field>
 
@@ -113,7 +114,7 @@ export default function CustomOrderForm({
             {...register('customerPhone')}
             type="tel"
             placeholder="08xx-xxxx-xxxx"
-            className={cn(inputClass, errors.customerPhone && 'border-[#FF3EA5]')}
+            className={cn(inputClass, errors.customerPhone && 'border-[#F2612F]')}
           />
         </Field>
       </div>
@@ -156,10 +157,10 @@ export default function CustomOrderForm({
                   className="sr-only peer"
                 />
                 <span className={cn(
-                  'inline-flex font-nunito font-[700] text-sm px-4 py-2 rounded-[99px] border-2 transition-colors cursor-pointer',
-                  'border-[#E0E0E0] bg-white text-[#1A1A2E]/60',
-                  'peer-checked:border-[#FF3EA5] peer-checked:bg-[#FF3EA5]/5 peer-checked:text-[#FF3EA5]',
-                  'hover:border-[#FF3EA5]/40'
+                  'inline-flex font-sans font-[700] text-sm px-4 py-2 rounded-[99px] border-2 transition-colors cursor-pointer',
+                  'border-[#D4C9B5] bg-white text-[#191512]/75',
+                  'peer-checked:border-[#F2612F] peer-checked:bg-[#F2612F]/5 peer-checked:text-[#F2612F]',
+                  'hover:border-[#F2612F]/40'
                 )}>
                   {opt}
                 </span>
@@ -184,16 +185,16 @@ export default function CustomOrderForm({
           className={cn(
             inputClass,
             'resize-none',
-            errors.notes && 'border-[#FF3EA5]'
+            errors.notes && 'border-[#F2612F]'
           )}
         />
       </Field>
 
       {/* Lead time notice */}
-      <div className="flex items-start gap-2.5 p-3.5 rounded-[8px] bg-[#FFF8EC] border border-[#FFE135]/50">
-        <span className="text-base mt-0.5">⏰</span>
-        <p className="font-nunito text-xs text-[#1A1A2E]/65 leading-relaxed">
-          <strong className="font-[800]">Lead time:</strong>{' '}
+      <div className="flex items-start gap-2.5 p-3.5 rounded-[12px] bg-[#FFF8EC] border border-[#E7C44D]/50">
+        <Clock size={15} className="text-[#C4783C] mt-0.5 flex-shrink-0" />
+        <p className="font-sans text-xs text-[#191512]/80 leading-relaxed">
+          <strong className="font-[800]">Waktu produksi:</strong>{' '}
           {type.leadTimeDays === 1
             ? 'Minimal 1 hari sebelumnya.'
             : `Minimal ${type.leadTimeDays} hari sebelum acara.`}{' '}
@@ -206,10 +207,10 @@ export default function CustomOrderForm({
         type="submit"
         disabled={isLoading}
         className={cn(
-          'w-full py-3.5 rounded-[5px] font-nunito font-[800] text-sm transition-colors',
+          'w-full py-3.5 rounded-[10px] font-sans font-[800] text-sm transition-colors',
           isLoading
-            ? 'bg-[#F0F0F0] text-[#BBBBBB] cursor-not-allowed'
-            : 'bg-[#FF3EA5] text-white hover:bg-[#e0348e]'
+            ? 'bg-[#EFE6D4] text-[#9E8D74] cursor-not-allowed'
+            : 'bg-[#F2612F] text-white hover:bg-[#D1541D]'
         )}
       >
         {isLoading ? 'Mengirim…' : 'Kirim Permintaan →'}

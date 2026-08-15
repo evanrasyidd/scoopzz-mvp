@@ -9,7 +9,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Copy, Check, Landmark, Loader2 } from 'lucide-react'
+import { Copy, Check, Landmark, Loader2, Wallet } from 'lucide-react'
 import { cn, formatPriceFull, copyToClipboard } from '@/lib/utils'
 import type { PaymentMethod } from '@/types/order'
 
@@ -46,7 +46,7 @@ function FakeQRCode({ seed }: { seed: string }) {
   }
 
   return (
-    <div className="bg-white p-3 rounded-[10px] border border-[#E0E0E0] inline-block">
+    <div className="bg-white p-3 rounded-[14px] border border-[#D4C9B5] inline-block">
       <div
         className="grid gap-[1.5px]"
         style={{ gridTemplateColumns: `repeat(${size}, 1fr)`, width: 160, height: 160 }}
@@ -63,7 +63,7 @@ function FakeQRCode({ seed }: { seed: string }) {
           return (
             <div
               key={i}
-              className={cn('aspect-square', filled ? 'bg-[#1A1A2E]' : 'bg-transparent')}
+              className={cn('aspect-square', filled ? 'bg-[#191512]' : 'bg-transparent')}
             />
           )
         })}
@@ -102,10 +102,10 @@ export default function PaymentSimulation({
     <div className="flex flex-col items-center text-center gap-5 py-4">
       {/* Status label */}
       <div className="space-y-1">
-        <h2 className="font-display text-[28px] sm:text-[32px] text-[#1A1A2E] leading-none">
+        <h2 className="font-display text-[28px] sm:text-[32px] text-[#191512] leading-none">
           {method === 'cod' ? 'MENYIAPKAN ORDER' : 'MENUNGGU PEMBAYARAN'}
         </h2>
-        <p className="font-nunito text-sm text-[#1A1A2E]/50">
+        <p className="font-sans text-sm text-[#191512]/70">
           {formatPriceFull(total)}
         </p>
       </div>
@@ -114,7 +114,7 @@ export default function PaymentSimulation({
       {method === 'qris' && (
         <>
           <FakeQRCode seed={`scoopzz-${total}-${duration}`} />
-          <p className="font-nunito text-xs text-[#1A1A2E]/45 max-w-xs">
+          <p className="font-sans text-xs text-[#191512]/65 max-w-xs">
             Scan QR di atas pakai aplikasi e-wallet atau m-banking kamu.
           </p>
         </>
@@ -122,26 +122,26 @@ export default function PaymentSimulation({
 
       {/* Transfer */}
       {method === 'transfer' && (
-        <div className="bg-[#F8F8F8] rounded-[12px] p-5 w-full max-w-xs space-y-2">
-          <p className="font-nunito font-[700] text-xs text-[#1A1A2E]/45 uppercase tracking-widest">
+        <div className="bg-[#EDE7DC] rounded-[16px] p-5 w-full max-w-xs space-y-2">
+          <p className="font-sans font-[700] text-xs text-[#191512]/70 uppercase tracking-widest">
             Transfer ke rekening
           </p>
           <div className="flex items-center justify-center gap-2">
-            <Landmark size={18} className="text-[#FF3EA5]" />
-            <span className="font-display text-[24px] text-[#1A1A2E]">
+            <Landmark size={18} className="text-[#F2612F]" />
+            <span className="font-display text-[24px] text-[#191512]">
               BCA · 1234567890
             </span>
           </div>
-          <p className="font-nunito font-[800] text-sm text-[#1A1A2E]">
+          <p className="font-sans font-[800] text-sm text-[#191512]">
             a/n SCOOPZZ! Ice Cream
           </p>
           <button
             onClick={handleCopyAccount}
             className={cn(
-              'inline-flex items-center gap-1.5 font-nunito font-[700] text-xs px-3 py-1.5 rounded-[5px] border transition-colors',
+              'inline-flex items-center gap-1.5 font-sans font-[700] text-xs px-3 py-1.5 rounded-[10px] border transition-colors',
               copied
-                ? 'border-[#3DFFC0] bg-[#3DFFC0]/10 text-[#1A1A2E]'
-                : 'border-[#E0E0E0] text-[#1A1A2E]/50 hover:border-[#FF3EA5] hover:text-[#FF3EA5]'
+                ? 'border-[#B9C849] bg-[#B9C849]/10 text-[#191512]'
+                : 'border-[#D4C9B5] text-[#191512]/70 hover:border-[#F2612F] hover:text-[#F2612F]'
             )}
           >
             {copied ? <Check size={12} /> : <Copy size={12} />}
@@ -152,12 +152,12 @@ export default function PaymentSimulation({
 
       {/* COD */}
       {method === 'cod' && (
-        <div className="bg-[#F8F8F8] rounded-[12px] p-5 w-full max-w-xs space-y-2">
-          <span className="text-3xl">💰</span>
-          <p className="font-nunito font-[700] text-sm text-[#1A1A2E]">
+        <div className="bg-[#EDE7DC] rounded-[16px] p-5 w-full max-w-xs space-y-2">
+          <Wallet size={22} className="text-[#F2612F]" />
+          <p className="font-sans font-[700] text-sm text-[#191512]">
             Siapkan uang tunai pas
           </p>
-          <p className="font-nunito text-xs text-[#1A1A2E]/45">
+          <p className="font-sans text-xs text-[#191512]/70">
             Bayar langsung saat pickup atau saat kurir mengantar pesanan kamu.
           </p>
         </div>
@@ -165,15 +165,15 @@ export default function PaymentSimulation({
 
       {/* Progress / countdown */}
       <div className="w-full max-w-xs space-y-2">
-        <div className="h-1.5 bg-[#F0F0F0] rounded-full overflow-hidden">
+        <div className="h-1.5 bg-[#EFE6D4] rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-[#FF3EA5] rounded-full"
+            className="h-full bg-[#F2612F] rounded-full"
             initial={{ width: '0%' }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 1, ease: 'linear' }}
           />
         </div>
-        <p className="flex items-center justify-center gap-1.5 font-nunito font-[700] text-xs text-[#1A1A2E]/45">
+        <p className="flex items-center justify-center gap-1.5 font-sans font-[700] text-xs text-[#191512]/70">
           <Loader2 size={12} className="animate-spin" />
           {method === 'cod'
             ? `Menyiapkan order… ${secondsLeft}s`

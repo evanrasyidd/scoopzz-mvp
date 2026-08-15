@@ -16,15 +16,15 @@ const TYPE_ICONS: Record<string, React.ReactNode> = {
 }
 
 const TYPE_COLORS: Record<string, string> = {
-  'ice-cream-cake': '#FF3EA5',
-  'scoop-box':      '#3DFFC0',
-  'catering-booth': '#FFE135',
+  'ice-cream-cake': '#F2612F',
+  'scoop-box':      '#B9C849',
+  'catering-booth': '#E7C44D',
 }
 
 const TYPE_BG: Record<string, string> = {
-  'ice-cream-cake': '#FF3EA5',
-  'scoop-box':      '#3DFFC0',
-  'catering-booth': '#FFE135',
+  'ice-cream-cake': '#F2612F',
+  'scoop-box':      '#B9C849',
+  'catering-booth': '#E7C44D',
 }
 
 interface OrderTypeCardProps {
@@ -38,7 +38,7 @@ export default function OrderTypeCard({
   isSelected,
   onSelect,
 }: OrderTypeCardProps) {
-  const color  = TYPE_COLORS[type.id] ?? '#FF3EA5'
+  const color  = TYPE_COLORS[type.id] ?? '#F2612F'
   const isLemon = type.id === 'catering-booth'
 
   return (
@@ -46,16 +46,16 @@ export default function OrderTypeCard({
       onClick={onSelect}
       whileTap={{ scale: 0.97 }}
       className={cn(
-        'relative w-full text-left flex flex-col gap-4 p-5 rounded-[12px] border-2 transition-colors duration-150',
+        'relative w-full text-left flex flex-col gap-4 p-5 rounded-[16px] border-2 transition-colors duration-150',
         isSelected
-          ? 'border-[#FF3EA5] bg-[#FF3EA5]/5'
-          : 'border-[#E0E0E0] bg-white hover:border-[#FF3EA5]/40'
+          ? 'border-[#F2612F] bg-[#F2612F]/5'
+          : 'border-[#D4C9B5] bg-white hover:border-[#F2612F]/40'
       )}
       aria-pressed={isSelected}
     >
       {/* Icon badge */}
       <div
-        className="w-14 h-14 rounded-[12px] flex items-center justify-center"
+        className="w-14 h-14 rounded-[16px] flex items-center justify-center"
         style={{
           backgroundColor: `${color}20`,
           color,
@@ -68,8 +68,8 @@ export default function OrderTypeCard({
       <div className="space-y-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">
           <h3 className={cn(
-            'font-nunito font-[800] text-base leading-tight transition-colors',
-            isSelected ? 'text-[#FF3EA5]' : 'text-[#1A1A2E]'
+            'font-sans font-[800] text-base leading-tight transition-colors',
+            isSelected ? 'text-[#F2612F]' : 'text-[#191512]'
           )}>
             {type.name}
           </h3>
@@ -77,31 +77,31 @@ export default function OrderTypeCard({
             size={16}
             className={cn(
               'mt-0.5 flex-shrink-0 transition-colors',
-              isSelected ? 'text-[#FF3EA5]' : 'text-[#1A1A2E]/25'
+              isSelected ? 'text-[#F2612F]' : 'text-[#191512]/75'
             )}
           />
         </div>
 
-        <p className="font-nunito text-sm text-[#1A1A2E]/55 leading-relaxed">
+        <p className="font-sans text-sm text-[#191512]/75 leading-relaxed">
           {type.description}
         </p>
       </div>
 
       {/* Meta info */}
-      <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#F0F0F0]">
+      <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#EFE6D4]">
         <div className="flex items-center gap-1.5">
-          <Calendar size={12} className="text-[#1A1A2E]/35" />
-          <span className="font-nunito text-xs text-[#1A1A2E]/45">
+          <Calendar size={12} className="text-[#191512]/55" />
+          <span className="font-sans text-xs text-[#191512]/70">
             {type.leadTimeDays === 1
-              ? '1 day lead time'
-              : `${type.leadTimeDays} days lead time`}
+              ? 'Waktu produksi 1 hari'
+              : `Waktu produksi ${type.leadTimeDays} hari`}
           </span>
         </div>
         <span
-          className="font-nunito font-[800] text-sm"
+          className="font-sans font-[800] text-sm"
           style={{ color }}
         >
-          From {formatPrice(type.startingPrice)}
+          Mulai {formatPrice(type.startingPrice)}
         </span>
       </div>
 
@@ -111,7 +111,7 @@ export default function OrderTypeCard({
           {(type.sizes ?? type.options ?? type.eventTypes ?? []).map((opt) => (
             <span
               key={opt}
-              className="font-nunito font-[700] text-[10px] px-2 py-0.5 rounded-[3px] uppercase tracking-wide"
+              className="font-sans font-[700] text-[10px] px-2 py-0.5 rounded-[8px] uppercase tracking-wide"
               style={{ backgroundColor: `${color}15`, color }}
             >
               {opt}
@@ -124,7 +124,7 @@ export default function OrderTypeCard({
       {isSelected && (
         <motion.div
           layoutId="custom-type-ring"
-          className="absolute -inset-0.5 rounded-[13px] border-2 border-[#FF3EA5] pointer-events-none"
+          className="absolute -inset-0.5 rounded-[16px] border-2 border-[#F2612F] pointer-events-none"
           transition={{ duration: 0.2 }}
         />
       )}

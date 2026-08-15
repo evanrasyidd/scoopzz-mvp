@@ -19,9 +19,9 @@ import type { CategoryId } from '@/types/product'
 type TabId = 'flavor-board' | 'order-queue' | 'revenue'
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'flavor-board', label: 'Flavor Board', icon: <Leaf size={14} /> },
-  { id: 'order-queue',  label: 'Order Queue',  icon: <ShoppingBag size={14} /> },
-  { id: 'revenue',      label: 'Revenue',      icon: <BarChart3 size={14} /> },
+  { id: 'flavor-board', label: 'Papan Rasa', icon: <Leaf size={14} /> },
+  { id: 'order-queue',  label: 'Antrian Order', icon: <ShoppingBag size={14} /> },
+  { id: 'revenue',      label: 'Pendapatan', icon: <BarChart3 size={14} /> },
 ]
 
 // ── Flavor Board Tab ──────────────────────────────────────────────
@@ -47,7 +47,7 @@ function FlavorBoardTab() {
   return (
     <div className="space-y-6">
       {/* Seasonal manager */}
-      <div className="bg-white border border-[#E0E0E0] rounded-[12px] p-5">
+      <div className="bg-white border border-[#D4C9B5] rounded-[16px] p-5">
         <SeasonalManager
           seasonal={seasonal}
           available={available}
@@ -57,19 +57,19 @@ function FlavorBoardTab() {
       </div>
 
       {/* Flavor toggles */}
-      <div className="bg-white border border-[#E0E0E0] rounded-[12px] p-5 space-y-4">
+      <div className="bg-white border border-[#D4C9B5] rounded-[16px] p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <h3 className="font-nunito font-[800] text-sm text-[#1A1A2E]">
-            Flavor Board
-            <span className="ml-2 font-nunito font-[400] text-xs text-[#1A1A2E]/40">
-              {available.length} active · {soldOut.length} sold out
+          <h3 className="font-sans font-[800] text-sm text-[#191512]">
+            Papan Rasa
+            <span className="ml-2 font-sans font-[400] text-xs text-[#191512]/70">
+              {available.length} aktif · {soldOut.length} habis
             </span>
           </h3>
           <button
-            onClick={() => { if (confirm('Reset to defaults?')) resetToDefaults() }}
-            className="font-nunito font-[700] text-xs text-[#1A1A2E]/40 hover:text-[#FF3EA5] transition-colors underline underline-offset-2"
+            onClick={() => { if (confirm('Reset ke default?')) resetToDefaults() }}
+            className="font-sans font-[700] text-xs text-[#191512]/70 hover:text-[#F2612F] transition-colors underline underline-offset-2"
           >
-            Reset to defaults
+            Reset ke default
           </button>
         </div>
 
@@ -80,13 +80,13 @@ function FlavorBoardTab() {
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={cn(
-                'font-nunito font-[800] text-[10px] uppercase tracking-wider px-2.5 py-1.5 rounded-[5px] border transition-colors',
+                'font-sans font-[800] text-[10px] uppercase tracking-wider px-2.5 py-1.5 rounded-[10px] border transition-colors',
                 activeCategory === cat
-                  ? 'bg-[#1A1A2E] border-[#1A1A2E] text-white'
-                  : 'bg-white border-[#E0E0E0] text-[#1A1A2E]/50 hover:border-[#1A1A2E]'
+                  ? 'bg-[#191512] border-[#191512] text-white'
+                  : 'bg-white border-[#D4C9B5] text-[#191512]/75 hover:border-[#191512]'
               )}
             >
-              {cat === 'all' ? 'All' : CATEGORY_NAMES[cat]}
+              {cat === 'all' ? 'Semua' : CATEGORY_NAMES[cat]}
             </button>
           ))}
         </div>
@@ -119,25 +119,25 @@ export default function AdminPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 pb-16">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="font-display text-[40px] text-[#1A1A2E] leading-none">
+        <h1 className="font-display text-[40px] text-[#191512] leading-none">
           ADMIN PANEL
         </h1>
-        <p className="font-nunito text-sm text-[#1A1A2E]/45 mt-1">
-          Manage flavors, track orders, and monitor revenue.
+        <p className="font-sans text-sm text-[#191512]/75 mt-1">
+          Atur rasa, pantau order, dan lihat pendapatan.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 mb-6 bg-white border border-[#E0E0E0] rounded-[10px] p-1">
+      <div className="flex gap-1 mb-6 bg-white border border-[#D4C9B5] rounded-[14px] p-1">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={cn(
-              'relative flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[7px] font-nunito font-[800] text-xs transition-colors',
+              'relative flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[7px] font-sans font-[800] text-xs transition-colors',
               activeTab === tab.id
-                ? 'bg-[#1A1A2E] text-white'
-                : 'text-[#1A1A2E]/50 hover:text-[#1A1A2E]'
+                ? 'bg-[#191512] text-white'
+                : 'text-[#191512]/75 hover:text-[#191512]'
             )}
           >
             {tab.icon}

@@ -141,6 +141,50 @@ export const useFlavorsStore = create<FlavorsState>()(
     }),
     {
       name: 'scoopzz_flavors_v1',
+      version: 2,
+      // Stale/corrupt persisted data (e.g. flavor ids from an older
+      // session) used to silently hide every flavor in the builder
+      // picker and flavor board. `merge` runs on every rehydration
+      // (unlike `migrate`, which only fires on a numeric version
+      // mismatch) so unknown ids get dropped and the board is never
+      // mysteriously empty.
+      //
+      // Rules:
+      //  - no persisted data            -> keep defaults (fresh visitor)
+      //  - persisted available is an array
+      //      - has valid ids            -> keep only the valid subset
+      //      - ids all unknown          -> stale legacy data, fall back
+      //      - is []                    -> admin deliberately hid every
+      //        flavor; respect that choice
+      //  - persisted available missing  -> old app shape, fall back
+      merge: (persisted, current) => {
+        if (!persisted) return current
+
+        const p = persisted as Partial<FlavorsState>
+        const validIds = new Set(FLAVORS.map((f) => f.id))
+        const keep = (arr?: string[]) =>
+          Array.isArray(arr) ? arr.filter((id) => validIds.has(id)) : []
+
+        // Missing field = old app shape that never tracked availability.
+        // Treat it as stale rather than a deliberate empty board.
+        const rawAvailable = Array.isArray(p.available) ? p.available : null
+        const available = keep(p.available)
+
+        return {
+          ...current,
+          ...p,
+          available:
+            available.length > 0
+              ? available
+              : rawAvailable !== null
+              ? rawAvailable.length > 0
+                ? defaultAvailable // all persisted ids were stale
+                : rawAvailable      // genuinely empty board — respect it
+              : defaultAvailable,   // old shape — fall back to full board
+          soldOut: keep(p.soldOut),
+          seasonal: keep(p.seasonal),
+        }
+      },
     }
   )
 )

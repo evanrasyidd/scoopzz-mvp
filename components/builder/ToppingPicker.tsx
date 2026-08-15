@@ -17,11 +17,11 @@ interface ToppingPickerProps {
 }
 
 const GROUP_COLORS: Record<string, string> = {
-  'crunch':        '#FFE135',
-  'sauce':         '#FF3EA5',
-  'fresh-fruit':   '#3DFFC0',
-  'whipped-cream': '#FAFAFA',
-  'mochi-bits':    '#B06EFF',
+  'crunch':        '#E7C44D',
+  'sauce':         '#F2612F',
+  'fresh-fruit':   '#B9C849',
+  'whipped-cream': '#EDE7DC',
+  'mochi-bits':    '#7A5AA8',
 }
 
 export default function ToppingPicker({
@@ -35,24 +35,24 @@ export default function ToppingPicker({
     <div className="space-y-5">
       <div className="flex items-end justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="font-display text-[36px] sm:text-[44px] text-[#1A1A2E] leading-none">
-            ADD TOPPINGS
+          <h2 className="font-display text-[36px] sm:text-[44px] text-[#191512] leading-none">
+            TAMBAHAN TOPPING
           </h2>
-          <p className="font-nunito text-sm text-[#1A1A2E]/50">
-            Optional — mix and match from 5 groups.
+          <p className="font-sans text-sm text-[#191512]/70">
+            Opsional — bebas pilih dari 5 kelompok topping.
           </p>
         </div>
 
         {totalSelected > 0 && (
           <div className="flex items-center gap-3 flex-shrink-0">
-            <span className="font-nunito font-[800] text-xs text-[#FF3EA5]">
-              {totalSelected} selected
+            <span className="font-sans font-[800] text-xs text-[#F2612F]">
+              {totalSelected} dipilih
             </span>
             <button
               onClick={onClear}
-              className="font-nunito font-[700] text-xs text-[#1A1A2E]/40 hover:text-[#FF3EA5] transition-colors underline underline-offset-2"
+              className="font-sans font-[700] text-xs text-[#191512]/60 hover:text-[#F2612F] transition-colors underline underline-offset-2"
             >
-              Clear all
+              Hapus semua
             </button>
           </div>
         )}
@@ -61,7 +61,7 @@ export default function ToppingPicker({
       {/* Groups */}
       <div className="space-y-6">
         {TOPPING_GROUPS.map((group) => {
-          const groupColor = GROUP_COLORS[group.id] ?? '#E0E0E0'
+          const groupColor = GROUP_COLORS[group.id] ?? '#D4C9B5'
           const selectedInGroup = group.items.filter((t) =>
             selectedToppings.includes(t.id)
           ).length
@@ -74,11 +74,11 @@ export default function ToppingPicker({
                   className="w-3 h-3 rounded-full"
                   style={{ backgroundColor: groupColor }}
                 />
-                <h3 className="font-nunito font-[800] text-sm text-[#1A1A2E] uppercase tracking-wider">
+                <h3 className="font-sans font-[800] text-sm text-[#191512] uppercase tracking-wider">
                   {group.name}
                 </h3>
                 {selectedInGroup > 0 && (
-                  <span className="font-nunito font-[800] text-[10px] bg-[#FF3EA5] text-white px-1.5 py-0.5 rounded-[99px]">
+                  <span className="font-sans font-[800] text-[10px] bg-[#F2612F] text-white px-1.5 py-0.5 rounded-[99px]">
                     {selectedInGroup}
                   </span>
                 )}
@@ -102,21 +102,21 @@ export default function ToppingPicker({
                       onClick={() => onToggle(topping.id)}
                       whileTap={{ scale: 0.92 }}
                       className={cn(
-                        'flex items-center gap-2 px-3.5 py-2 rounded-[99px] border font-nunito font-[700] text-sm transition-all duration-150',
+                        'flex items-center gap-2 px-3.5 py-2 rounded-[99px] border font-sans font-[700] text-sm transition-all duration-150',
                         isSelected
-                          ? 'border-[#FF3EA5] bg-[#FF3EA5] text-white'
-                          : 'border-[#E0E0E0] bg-white text-[#1A1A2E] hover:border-[#FF3EA5]/50 hover:bg-[#FF3EA5]/5'
+                          ? 'border-[#F2612F] bg-[#F2612F] text-white'
+                          : 'border-[#D4C9B5] bg-white text-[#191512] hover:border-[#F2612F]/50 hover:bg-[#F2612F]/5'
                       )}
                       aria-pressed={isSelected}
                     >
                       {/* Toggle icon */}
                       <span className={cn(
                         'w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 transition-colors',
-                        isSelected ? 'bg-white/25' : 'bg-[#F0F0F0]'
+                        isSelected ? 'bg-white/25' : 'bg-[#EFE6D4]'
                       )}>
                         {isSelected
                           ? <Minus size={9} strokeWidth={3} className="text-white" />
-                          : <Plus size={9} strokeWidth={3} className="text-[#1A1A2E]/40" />
+                          : <Plus size={9} strokeWidth={3} className="text-[#191512]/60" />
                         }
                       </span>
 
@@ -125,8 +125,8 @@ export default function ToppingPicker({
 
                       {/* Price */}
                       <span className={cn(
-                        'font-nunito font-[800] text-[11px]',
-                        isSelected ? 'text-white/80' : 'text-[#1A1A2E]/40'
+                        'font-sans font-[800] text-[11px]',
+                        isSelected ? 'text-white/80' : 'text-[#191512]/60'
                       )}>
                         +{formatPrice(topping.price)}
                       </span>
@@ -140,8 +140,8 @@ export default function ToppingPicker({
       </div>
 
       {/* Skip note */}
-      <p className="font-nunito text-xs text-[#1A1A2E]/35 italic">
-        No pressure — you can skip toppings and proceed to summary.
+      <p className="font-sans text-xs text-[#191512]/55 italic">
+        Tenang aja, topping bisa dilewati kok. Lanjut ke ringkasan kalau udah yakin.
       </p>
     </div>
   )

@@ -93,12 +93,12 @@ export default function POSCheckout({
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-5 py-4 bg-[#1A1A2E]">
+              <div className="flex items-center justify-between px-5 py-4 bg-[#191512]">
                 <div>
-                  <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-white/40">
+                  <p className="font-sans font-[800] text-xs uppercase tracking-widest text-white/40">
                     Checkout
                   </p>
-                  <p className="font-display text-[28px] text-[#FFE135] leading-none mt-0.5">
+                  <p className="font-display text-[28px] text-[#E7C44D] leading-none mt-0.5">
                     {formatPriceFull(total)}
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export default function POSCheckout({
               <div className="p-5 space-y-5">
                 {/* Payment method */}
                 <div className="space-y-2">
-                  <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/40">
+                  <p className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/75">
                     Metode Bayar
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -125,14 +125,14 @@ export default function POSCheckout({
                         key={opt.id}
                         onClick={() => setMethod(opt.id)}
                         className={cn(
-                          'flex flex-col items-center gap-2 py-3.5 rounded-[10px] border-2 transition-colors',
+                          'flex flex-col items-center gap-2 py-3.5 rounded-[14px] border-2 transition-colors',
                           method === opt.id
-                            ? 'border-[#FF3EA5] bg-[#FF3EA5]/5 text-[#FF3EA5]'
-                            : 'border-[#E0E0E0] bg-white text-[#1A1A2E]/50 hover:border-[#FF3EA5]/40'
+                            ? 'border-[#F2612F] bg-[#F2612F]/5 text-[#F2612F]'
+                            : 'border-[#D4C9B5] bg-white text-[#191512]/75 hover:border-[#F2612F]/40'
                         )}
                       >
                         {opt.icon}
-                        <span className="font-nunito font-[800] text-sm">{opt.label}</span>
+                        <span className="font-sans font-[800] text-sm">{opt.label}</span>
                       </button>
                     ))}
                   </div>
@@ -150,11 +150,11 @@ export default function POSCheckout({
                     >
                       {/* Amount input */}
                       <div className="space-y-1.5">
-                        <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/40">
+<p className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/75">
                           Uang Diterima
                         </p>
                         <div className="relative">
-                          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-nunito font-[700] text-sm text-[#1A1A2E]/40">
+                          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-sans font-[700] text-sm text-[#191512]/75">
                             Rp
                           </span>
                           <input
@@ -163,7 +163,7 @@ export default function POSCheckout({
                             value={amountStr ? parseInt(amountStr).toLocaleString('id-ID') : ''}
                             onChange={handleInput}
                             placeholder="0"
-                            className="w-full pl-10 pr-4 py-3 rounded-[8px] border-2 border-[#E0E0E0] font-nunito font-[800] text-lg text-[#1A1A2E] focus:outline-none focus:border-[#FF3EA5] transition-colors"
+                            className="w-full pl-10 pr-4 py-3 rounded-[12px] border-2 border-[#D4C9B5] font-sans font-[800] text-lg text-[#191512] focus:outline-none focus:border-[#F2612F] transition-colors"
                           />
                         </div>
                       </div>
@@ -174,7 +174,7 @@ export default function POSCheckout({
                           <button
                             key={d}
                             onClick={() => handleDenomination(d)}
-                            className="font-nunito font-[800] text-xs px-3 py-1.5 rounded-[5px] bg-[#F5F5F5] text-[#1A1A2E] hover:bg-[#FF3EA5]/10 hover:text-[#FF3EA5] transition-colors border border-[#E8E8E8]"
+                            className="font-sans font-[800] text-xs px-3 py-1.5 rounded-[10px] bg-[#EDE7DC] text-[#191512] hover:bg-[#F2612F]/10 hover:text-[#F2612F] transition-colors border border-[#D4C9B5]"
                           >
                             {formatPrice(d)}
                           </button>
@@ -189,18 +189,18 @@ export default function POSCheckout({
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
                             className={cn(
-                              'flex items-center justify-between px-4 py-3 rounded-[10px]',
+                              'flex items-center justify-between px-4 py-3 rounded-[14px]',
                               sufficient
-                                ? 'bg-[#EDFFF9] border border-[#3DFFC0]/40'
-                                : 'bg-[#FFF0F0] border border-[#FF4444]/30'
+                                ? 'bg-[#E8EDD9] border border-[#B9C849]/40'
+                                : 'bg-[#F7E4E1] border border-[#D6472B]/30'
                             )}
                           >
-                            <span className="font-nunito font-[700] text-sm text-[#1A1A2E]/60">
+                            <span className="font-sans font-[700] text-sm text-[#191512]/60">
                               {sufficient ? 'Kembalian' : 'Kurang'}
                             </span>
                             <span className={cn(
-                              'font-nunito font-[800] text-lg',
-                              sufficient ? 'text-[#1A1A2E]' : 'text-[#FF4444]'
+                              'font-sans font-[800] text-lg',
+                              sufficient ? 'text-[#191512]' : 'text-[#D6472B]'
                             )}>
                               {sufficient
                                 ? formatPriceFull(change)
@@ -219,18 +219,18 @@ export default function POSCheckout({
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="bg-[#F8F8F8] rounded-[10px] p-4 space-y-1 text-center"
+                      className="bg-[#EDE7DC] rounded-[14px] p-4 space-y-1 text-center"
                     >
-                      <p className="font-nunito font-[800] text-sm text-[#1A1A2E]">
+                      <p className="font-sans font-[800] text-sm text-[#191512]">
                         Transfer ke:
                       </p>
-                      <p className="font-display text-[22px] text-[#FF3EA5]">
+                      <p className="font-display text-[22px] text-[#F2612F]">
                         BCA · 1234567890
                       </p>
-                      <p className="font-nunito font-[800] text-sm text-[#1A1A2E]">
+                      <p className="font-sans font-[800] text-sm text-[#191512]">
                         a/n Scoopzz Ice Cream
       </p>
-                      <p className="font-nunito text-xs text-[#1A1A2E]/40 mt-2">
+                      <p className="font-sans text-xs text-[#191512]/70 mt-2">
                         Konfirmasi transfer sebelum tap Proses.
                       </p>
                     </motion.div>
@@ -238,20 +238,20 @@ export default function POSCheckout({
                 </AnimatePresence>
 
                 {/* Order summary mini */}
-                <div className="border-t border-[#F0F0F0] pt-3 space-y-1">
+                <div className="border-t border-[#EFE6D4] pt-3 space-y-1">
                   {items.map((item) => (
                     <div key={item.id} className="flex justify-between gap-2">
-                      <span className="font-nunito text-xs text-[#1A1A2E]/55 truncate">
+                      <span className="font-sans text-xs text-[#191512]/55 truncate">
                         {item.name} ×{item.qty}
                       </span>
-                      <span className="font-nunito font-[700] text-xs text-[#1A1A2E] flex-shrink-0">
+                      <span className="font-sans font-[700] text-xs text-[#191512] flex-shrink-0">
                         {formatPrice(item.price * item.qty)}
                       </span>
                     </div>
                   ))}
-                  <div className="flex justify-between gap-2 pt-1.5 border-t border-[#F8F8F8]">
-                    <span className="font-nunito font-[800] text-sm text-[#1A1A2E]">Total</span>
-                    <span className="font-nunito font-[800] text-sm text-[#FF3EA5]">{formatPriceFull(total)}</span>
+                  <div className="flex justify-between gap-2 pt-1.5 border-t border-[#EDE7DC]">
+                    <span className="font-sans font-[800] text-sm text-[#191512]">Total</span>
+                    <span className="font-sans font-[800] text-sm text-[#F2612F]">{formatPriceFull(total)}</span>
                   </div>
                 </div>
 
@@ -260,10 +260,10 @@ export default function POSCheckout({
                   onClick={handleConfirm}
                   disabled={!sufficient}
                   className={cn(
-                    'w-full flex items-center justify-center gap-2 py-3.5 rounded-[5px] font-nunito font-[800] text-sm transition-colors',
+                    'w-full flex items-center justify-center gap-2 py-3.5 rounded-[10px] font-sans font-[800] text-sm transition-colors',
                     sufficient
-                      ? 'bg-[#FF3EA5] text-white hover:bg-[#e0348e]'
-                      : 'bg-[#F0F0F0] text-[#BBBBBB] cursor-not-allowed'
+                      ? 'bg-[#F2612F] text-white hover:bg-[#D1541D]'
+                      : 'bg-[#EFE6D4] text-[#9E8D74] cursor-not-allowed'
                   )}
                 >
                   <Check size={15} strokeWidth={3} />

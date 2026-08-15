@@ -3,7 +3,7 @@
 // ============================================================
 
 import type { Metadata, Viewport } from 'next'
-import { Bebas_Neue, Nunito } from 'next/font/google'
+import { Anton, Space_Grotesk, Permanent_Marker, Space_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
@@ -11,17 +11,30 @@ import './globals.css'
 // Fonts
 // ------------------------------------------------------------------
 
-const bebasNeue = Bebas_Neue({
-  weight: '400',
+const anton = Anton({
   subsets: ['latin'],
-  variable: '--font-bebas-neue',
+  weight: '400',
+  variable: '--font-anton',
   display: 'swap',
 })
 
-const nunito = Nunito({
-  weight: ['400', '700', '800'],
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-nunito',
+  variable: '--font-space-grotesk',
+  display: 'swap',
+})
+
+const permanentMarker = Permanent_Marker({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-permanent-marker',
+  display: 'swap',
+})
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-space-mono',
   display: 'swap',
 })
 
@@ -31,15 +44,15 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: {
-    default: 'SCOOPZZ! — Life\'s too short for boring ice cream.',
+    default: 'SCOOPZZ! — Ice cream, but make it memorable.',
     template: '%s | SCOOPZZ!',
   },
   description:
-    'Premium artisan ice cream with bold flavors, custom orders, and a Scoop Builder. Order online with easy checkout.',
-  keywords: ['ice cream', 'artisan', 'custom order', 'es krim premium', 'scoopzz'],
+    'Small-batch ice cream made with real fruit, proper butter, and zero filler. Build your own scoop or grab something off the wall.',
+  keywords: ['ice cream', 'small batch', 'es krim', 'artisanal', 'scoopzz'],
   openGraph: {
     title: 'SCOOPZZ!',
-    description: 'Life\'s too short for boring ice cream.',
+    description: 'Small-batch ice cream, built to order.',
     type: 'website',
     locale: 'id_ID',
   },
@@ -48,7 +61,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FF3EA5',
+  themeColor: '#F2612F',
 }
 
 // ------------------------------------------------------------------
@@ -63,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${bebasNeue.variable} ${nunito.variable}`}
+      className={`${anton.variable} ${spaceGrotesk.variable} ${permanentMarker.variable} ${spaceMono.variable}`}
     >
       <body>
         {children}

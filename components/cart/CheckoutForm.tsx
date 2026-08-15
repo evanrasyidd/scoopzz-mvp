@@ -61,39 +61,39 @@ export default function CheckoutForm({ deliveryMode, onSubmit }: CheckoutFormPro
   })
 
   const inputClass = cn(
-    'w-full px-3.5 py-2.5 rounded-[8px]',
-    'font-nunito text-sm text-[#1A1A2E]',
-    'bg-white border border-[#E0E0E0]',
-    'placeholder:text-[#1A1A2E]/30',
-    'focus:outline-none focus:border-[#FF3EA5] focus:ring-1 focus:ring-[#FF3EA5]/20',
+    'w-full px-3.5 py-2.5 rounded-[12px]',
+    'font-sans text-sm text-[#191512]',
+    'bg-white border border-[#D4C9B5]',
+    'placeholder:text-[#191512]/45',
+    'focus:outline-none focus:border-[#F2612F] focus:ring-1 focus:ring-[#F2612F]/20',
     'transition-colors'
   )
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div className="space-y-1">
-        <h2 className="font-display text-[32px] sm:text-[38px] text-[#1A1A2E] leading-none">
+        <h2 className="font-display text-[32px] sm:text-[38px] text-[#191512] leading-none">
           DATA PEMESAN
         </h2>
-        <p className="font-nunito text-sm text-[#1A1A2E]/50">
-          Isi data lo biar order bisa kita proses.
+        <p className="font-sans text-sm text-[#191512]/70">
+          Isi data kamu biar ordernya bisa kita proses.
         </p>
       </div>
 
       {/* Name */}
       <div className="space-y-1.5">
-        <label className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/50">
-          Nama Lengkap<span className="text-[#FF3EA5] ml-0.5">*</span>
+        <label className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/80">
+          Nama Lengkap<span className="text-[#F2612F] ml-0.5">*</span>
         </label>
         <input
           {...register('customerName')}
           type="text"
-          placeholder="e.g. Aldi Santoso"
-          className={cn(inputClass, errors.customerName && 'border-[#FF3EA5]')}
+          placeholder="misal: Aldi Santoso"
+          className={cn(inputClass, errors.customerName && 'border-[#F2612F]')}
           autoFocus
         />
         {errors.customerName && (
-          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="font-nunito text-xs text-[#FF3EA5]">
+          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="font-sans text-xs text-[#F2612F]">
             {errors.customerName.message}
           </motion.p>
         )}
@@ -101,22 +101,22 @@ export default function CheckoutForm({ deliveryMode, onSubmit }: CheckoutFormPro
 
       {/* Phone */}
       <div className="space-y-1.5">
-        <label className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/50">
-          No. WhatsApp<span className="text-[#FF3EA5] ml-0.5">*</span>
+        <label className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/80">
+          No. WhatsApp<span className="text-[#F2612F] ml-0.5">*</span>
         </label>
         <input
           {...register('customerPhone')}
           type="tel"
           placeholder="08xx-xxxx-xxxx"
-          className={cn(inputClass, errors.customerPhone && 'border-[#FF3EA5]')}
+          className={cn(inputClass, errors.customerPhone && 'border-[#F2612F]')}
         />
         {errors.customerPhone && (
-          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="font-nunito text-xs text-[#FF3EA5]">
+          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="font-sans text-xs text-[#F2612F]">
             {errors.customerPhone.message}
           </motion.p>
         )}
-        <p className="font-nunito text-[11px] text-[#1A1A2E]/35">
-          Buat konfirmasi kalau ada kendala dengan order lo.
+        <p className="font-sans text-[11px] text-[#191512]/55">
+          Buat konfirmasi kalau ada kendala dengan order kamu.
         </p>
       </div>
 
@@ -127,17 +127,17 @@ export default function CheckoutForm({ deliveryMode, onSubmit }: CheckoutFormPro
           animate={{ opacity: 1, height: 'auto' }}
           className="space-y-1.5"
         >
-          <label className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/50">
-            Alamat Pengiriman<span className="text-[#FF3EA5] ml-0.5">*</span>
+          <label className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/80">
+            Alamat Pengiriman<span className="text-[#F2612F] ml-0.5">*</span>
           </label>
           <textarea
             {...register('deliveryAddress')}
             rows={3}
             placeholder="Jl. Contoh No. 123, RT/RW, Kelurahan, Kecamatan, Kota..."
-            className={cn(inputClass, 'resize-none', errors.deliveryAddress && 'border-[#FF3EA5]')}
+            className={cn(inputClass, 'resize-none', errors.deliveryAddress && 'border-[#F2612F]')}
           />
           {errors.deliveryAddress && (
-            <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="font-nunito text-xs text-[#FF3EA5]">
+            <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="font-sans text-xs text-[#F2612F]">
               {errors.deliveryAddress.message}
             </motion.p>
           )}
@@ -147,7 +147,7 @@ export default function CheckoutForm({ deliveryMode, onSubmit }: CheckoutFormPro
       {/* Submit */}
       <button
         type="submit"
-        className="w-full flex items-center justify-center gap-2 py-3.5 rounded-[5px] font-nunito font-[800] text-sm bg-[#FF3EA5] text-white hover:bg-[#e0348e] transition-colors"
+        className="w-full flex items-center justify-center gap-2 py-3.5 rounded-[10px] font-sans font-[800] text-sm bg-[#F2612F] text-white hover:bg-[#D1541D] transition-colors"
       >
         Lanjut ke Pembayaran
         <ArrowRight size={15} />

@@ -13,11 +13,11 @@ import { cn } from '@/lib/utils'
 import type { OrderStatus } from '@/types/order'
 
 const STATUS_TABS: { id: OrderStatus | 'all'; label: string; color?: string }[] = [
-  { id: 'all',       label: 'All' },
-  { id: 'pending',   label: 'Pending',   color: '#FF8C42' },
-  { id: 'preparing', label: 'Preparing', color: '#FFE135' },
-  { id: 'ready',     label: 'Ready',     color: '#3DFFC0' },
-  { id: 'done',      label: 'Done',      color: '#AAAAAA' },
+  { id: 'all',       label: 'Semua' },
+  { id: 'pending',   label: 'Menunggu',  color: '#C4783C' },
+  { id: 'preparing', label: 'Dibuat',    color: '#E7C44D' },
+  { id: 'ready',     label: 'Siap',      color: '#B9C849' },
+  { id: 'done',      label: 'Selesai',   color: '#A8977E' },
 ]
 
 export default function OrderQueue() {
@@ -51,10 +51,10 @@ export default function OrderQueue() {
                 key={tab.id}
                 onClick={() => setFilter(tab.id)}
                 className={cn(
-                  'flex items-center gap-1.5 font-nunito font-[800] text-xs px-3 py-1.5 rounded-[99px] border transition-colors',
+                  'flex items-center gap-1.5 font-sans font-[800] text-xs px-3 py-1.5 rounded-[99px] border transition-colors',
                   isActive
-                    ? 'border-[#1A1A2E] bg-[#1A1A2E] text-white'
-                    : 'border-[#E0E0E0] bg-white text-[#1A1A2E]/55 hover:border-[#1A1A2E]'
+                    ? 'border-[#191512] bg-[#191512] text-white'
+                    : 'border-[#D4C9B5] bg-white text-[#191512]/55 hover:border-[#191512]'
                 )}
               >
                 {tab.color && (
@@ -62,8 +62,8 @@ export default function OrderQueue() {
                 )}
                 {tab.label}
                 <span className={cn(
-                  'font-nunito font-[800] text-[10px] px-1.5 py-0.5 rounded-full',
-                  isActive ? 'bg-white/20 text-white' : 'bg-[#F0F0F0] text-[#1A1A2E]/50'
+                  'font-sans font-[800] text-[10px] px-1.5 py-0.5 rounded-full',
+                  isActive ? 'bg-white/20 text-white' : 'bg-[#EFE6D4] text-[#191512]/70'
                 )}>
                   {count}
                 </span>
@@ -77,19 +77,19 @@ export default function OrderQueue() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as typeof typeFilter)}
-            className="font-nunito font-[700] text-xs px-3 py-1.5 rounded-[5px] border border-[#E0E0E0] bg-white text-[#1A1A2E] focus:outline-none focus:border-[#FF3EA5]"
+            className="font-sans font-[700] text-xs px-3 py-1.5 rounded-[10px] border border-[#D4C9B5] bg-white text-[#191512] focus:outline-none focus:border-[#F2612F]"
           >
-            <option value="all">All Types</option>
+            <option value="all">Semua Tipe</option>
             <option value="online">Online</option>
             <option value="pos">POS</option>
           </select>
 
           {orders.length > 0 && (
             <button
-              onClick={() => { if (confirm('Clear all orders?')) clearAll() }}
-              className="font-nunito font-[700] text-xs px-3 py-1.5 rounded-[5px] border border-[#E0E0E0] bg-white text-[#1A1A2E]/50 hover:border-[#FF3EA5] hover:text-[#FF3EA5] transition-colors"
+              onClick={() => { if (confirm('Hapus semua order?')) clearAll() }}
+              className="font-sans font-[700] text-xs px-3 py-1.5 rounded-[10px] border border-[#D4C9B5] bg-white text-[#191512]/75 hover:border-[#F2612F] hover:text-[#F2612F] transition-colors"
             >
-              Clear All
+              Hapus Semua
             </button>
           )}
         </div>
@@ -98,11 +98,11 @@ export default function OrderQueue() {
       {/* Orders */}
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <RefreshCw size={28} className="text-[#1A1A2E]/20" />
-          <p className="font-nunito font-[700] text-sm text-[#1A1A2E]/40">
+          <RefreshCw size={28} className="text-[#191512]/50" />
+          <p className="font-sans font-[700] text-sm text-[#191512]/70">
             {orders.length === 0
-              ? 'No orders yet. Orders from the cart and POS will appear here.'
-              : 'No orders match this filter.'}
+              ? 'Belum ada order. Order dari keranjang dan POS akan muncul di sini.'
+              : 'Tidak ada order yang cocok dengan filter ini.'}
           </p>
         </div>
       ) : (

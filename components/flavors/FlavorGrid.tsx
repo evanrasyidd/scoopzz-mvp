@@ -66,22 +66,22 @@ function CategorySection({ category, available, soldOut, seasonal }: CategorySec
         <div>
           <h2
             id={`cat-${category}`}
-            className="font-display text-[28px] sm:text-[34px] text-[#1A1A2E] leading-none"
+            className="font-display text-[28px] sm:text-[34px] text-[#191512] leading-none"
           >
             {name.toUpperCase()}
           </h2>
-          <p className="font-nunito text-xs text-[#1A1A2E]/40 mt-0.5">
-            {availableInCat.length} available
-            {soldOutInCat.length > 0 && ` · ${soldOutInCat.length} sold out`}
+          <p className="font-sans text-xs text-[#191512]/70 mt-0.5">
+            {availableInCat.length} tersedia
+            {soldOutInCat.length > 0 && ` · ${soldOutInCat.length} habis`}
           </p>
         </div>
 
         {/* Category color pill */}
         <span
-          className="ml-auto font-nunito font-[800] text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-[3px]"
+          className="ml-auto font-sans font-[800] text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-[8px]"
           style={{
             backgroundColor: `${color}22`,
-            color: isLight ? '#1A1A2E' : color,
+            color: isLight ? '#191512' : color,
           }}
         >
           {name}
@@ -144,21 +144,21 @@ export default function FlavorGrid({ available, soldOut, seasonal }: FlavorGridP
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="bg-[#FF3EA5] rounded-[12px] py-8 px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4"
+        className="bg-[#F2612F] rounded-[16px] py-8 px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4"
       >
         <div>
-          <p className="font-display text-[28px] text-[#FFE135] leading-none">
-            STAY IN THE LOOP
+          <p className="font-display text-[28px] text-[#E7C44D] leading-none">
+            IKUTIN UPDATE
           </p>
-          <p className="font-nunito text-white/75 text-sm mt-1">
-            Flavor board updates daily. Follow us for drops.
+          <p className="font-sans text-white/75 text-sm mt-1">
+            Papan rasa ganti tiap hari. Follow kita buat update terbaru.
           </p>
         </div>
         <a
           href="https://instagram.com/scoopzz"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-shrink-0 font-nunito font-[800] text-sm px-5 py-2.5 rounded-[5px] bg-[#1A1A2E] text-[#FFE135] hover:bg-[#2a2a4e] transition-colors whitespace-nowrap"
+          className="flex-shrink-0 font-sans font-[800] text-sm px-5 py-2.5 rounded-[10px] bg-[#191512] text-[#E7C44D] hover:bg-[#3A342C] transition-colors whitespace-nowrap"
         >
           Follow @scoopzz →
         </a>

@@ -6,7 +6,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import ScoopyMascot from '@/components/shared/ScoopyMascot'
+import IceCreamArt from '@/components/shared/IceCreamArt'
 import { cn } from '@/lib/utils'
 
 interface EmptyStateProps {
@@ -21,8 +21,8 @@ interface EmptyStateProps {
 }
 
 export default function EmptyState({
-  title = 'Nothing here yet',
-  description = 'Looks like this is empty.',
+  title = 'Belum ada apa-apa',
+  description = 'Sepertinya halaman ini masih kosong.',
   action,
   className,
 }: EmptyStateProps) {
@@ -36,13 +36,15 @@ export default function EmptyState({
         className
       )}
     >
-      <ScoopyMascot pose="sad" size={100} animate />
+      <div className="w-28 h-28 opacity-80">
+        <IceCreamArt color="#F2612F" variant={2} />
+      </div>
 
       <div className="space-y-1">
-        <h3 className="font-nunito font-[800] text-lg text-[#1A1A2E]">
+        <h3 className="font-sans font-[800] text-lg text-[#191512]">
           {title}
         </h3>
-        <p className="font-nunito text-sm text-[#1A1A2E]/60 max-w-xs">
+        <p className="font-sans text-sm text-[#191512]/80 max-w-xs">
           {description}
         </p>
       </div>

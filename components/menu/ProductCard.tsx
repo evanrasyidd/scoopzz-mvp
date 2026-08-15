@@ -66,18 +66,18 @@ export default function ProductCard({ product }: ProductCardProps) {
       exit={{ opacity: 0, scale: 0.94 }}
       transition={{ duration: 0.25 }}
       className={cn(
-        'card group relative flex flex-col overflow-hidden',
+        'ticket group relative flex flex-col overflow-hidden',
         isUnavailable && 'opacity-70'
       )}
     >
-      {/* Image area */}
+      {/* Image area — solid category color, ink illustration pops */}
       <div
         className="relative h-[160px] sm:h-[180px] flex items-center justify-center overflow-hidden flex-shrink-0"
-        style={{ backgroundColor: `${bgColor}18` }}
+        style={{ backgroundColor: bgColor }}
       >
         {/* Variative ice cream illustration */}
         <div className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px]">
-          <IceCreamArt color={bgColor} variant={variantFromId(product.id)} />
+          <IceCreamArt color="#191512" variant={variantFromId(product.id)} />
         </div>
 
         {/* Hover scale on illustration */}
@@ -90,8 +90,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Format count badge */}
         <div className="absolute top-3 right-3">
-          <span className="font-nunito font-[700] text-[10px] bg-white/80 text-[#1A1A2E]/60 px-2 py-0.5 rounded-[3px]">
-            {product.formatIds.length} format{product.formatIds.length > 1 ? 's' : ''}
+          <span className="font-sans font-[700] text-[10px] bg-[#191512] text-[#F7F2E9] px-2 py-0.5 rounded-[8px]">
+            {product.formatIds.length} format
           </span>
         </div>
 
@@ -101,11 +101,21 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Card body */}
       <div className="flex flex-col flex-1 p-4 gap-2">
-        <h3 className="font-nunito font-[800] text-[15px] text-[#1A1A2E] leading-tight group-hover:text-[#FF3EA5] transition-colors">
+        {/* Ticket punch row */}
+        <div className="flex items-center justify-between">
+          {[0, 1, 2].map((n) => (
+            <span
+              key={n}
+              className="w-1.5 h-1.5 rounded-full border border-[#191512]/30"
+            />
+          ))}
+        </div>
+
+        <h3 className="font-sans font-[800] text-[15px] text-[#191512] leading-tight group-hover:text-[#D6472B] transition-colors">
           {product.name}
         </h3>
 
-        <p className="font-nunito text-xs text-[#1A1A2E]/55 leading-relaxed line-clamp-2 flex-1">
+        <p className="font-sans text-xs text-[#191512]/75 leading-relaxed line-clamp-2 flex-1">
           {product.description}
         </p>
 
@@ -114,29 +124,34 @@ export default function ProductCard({ product }: ProductCardProps) {
           {product.formatIds.slice(0, 3).map((fid) => (
             <span
               key={fid}
-              className="font-nunito font-[700] text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded-[3px] bg-[#F0F0F0] text-[#1A1A2E]/50"
+              className="font-sans font-[700] text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded-[8px] bg-[#191512] text-[#F7F2E9]"
             >
               {FORMAT_MAP[fid]?.name ?? fid}
             </span>
           ))}
           {product.formatIds.length > 3 && (
-            <span className="font-nunito font-[700] text-[9px] px-1.5 py-0.5 rounded-[3px] bg-[#F0F0F0] text-[#1A1A2E]/40">
+            <span className="font-sans font-[700] text-[9px] px-1.5 py-0.5 rounded-[8px] bg-[#191512] text-[#F7F2E9]">
               +{product.formatIds.length - 3}
             </span>
           )}
         </div>
 
         {/* Price + action row */}
-        <div className="flex items-center justify-between pt-2 mt-auto border-t border-[#F0F0F0]">
-          <PriceTag amount={product.basePrice} size="md" />
+        <div className="flex items-center justify-between pt-2 mt-auto border-t border-dashed border-[#191512]/30">
+          <div className="flex items-center gap-1.5">
+            <span className="font-mono font-[700] text-[10px] uppercase tracking-widest text-[#191512]/60">
+              Harga
+            </span>
+            <PriceTag amount={product.basePrice} size="md" />
+          </div>
 
           <div className="flex items-center gap-2">
             {/* Build with this flavor link */}
             <Link
               href="/builder"
-              className="font-nunito font-[700] text-[11px] text-[#1A1A2E]/40 hover:text-[#FF3EA5] transition-colors"
+              className="font-sans font-[700] text-[11px] text-[#191512]/70 hover:text-[#D6472B] transition-colors"
             >
-              Build
+              Racik
             </Link>
 
             {/* Quick add button */}
@@ -145,14 +160,14 @@ export default function ProductCard({ product }: ProductCardProps) {
               disabled={isUnavailable}
               whileTap={isUnavailable ? {} : { scale: 0.92 }}
               className={cn(
-                'w-8 h-8 rounded-[5px] flex items-center justify-center transition-colors',
+                'w-8 h-8 rounded-[10px] flex items-center justify-center transition-colors',
                 isUnavailable
-                  ? 'bg-[#F0F0F0] text-[#BBBBBB] cursor-not-allowed'
+                  ? 'bg-[#EFE6D4] text-[#9E8D74] cursor-not-allowed'
                   : added
-                  ? 'bg-[#3DFFC0] text-[#1A1A2E]'
-                  : 'bg-[#FF3EA5] text-white hover:bg-[#e0348e]'
+                  ? 'bg-[#B9C849] text-[#191512]'
+                  : 'bg-[#F2612F] text-white hover:bg-[#D1541D]'
               )}
-              aria-label={added ? 'Added to cart' : `Add ${product.name} to cart`}
+              aria-label={added ? 'Sudah masuk keranjang' : `Masukkan ${product.name} ke keranjang`}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span

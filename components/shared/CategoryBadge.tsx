@@ -22,20 +22,20 @@ export default function CategoryBadge({
   const color = CATEGORY_COLORS[category]
   const name = CATEGORY_NAMES[category]
 
-  // For electric lemon, use dark text for contrast
-  const isLight = category === 'indulge-mode'
+  // Light sticker colors need dark text for contrast
+  const isLight = category === 'weird-wild'
 
   return (
     <span
       className={cn(
-        'inline-flex items-center font-nunito font-[800] rounded-[3px] uppercase tracking-wider',
+        'inline-flex items-center font-sans font-[800] rounded-[8px] uppercase tracking-wider',
         size === 'sm' && 'text-[10px] px-2 py-0.5',
         size === 'md' && 'text-[11px] px-2.5 py-1',
         className
       )}
       style={{
         backgroundColor: color,
-        color: isLight ? '#1A1A2E' : '#ffffff',
+        color: isLight ? '#191512' : '#F7F2E9',
       }}
     >
       {name}

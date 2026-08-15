@@ -29,15 +29,15 @@ export default function PriceTag({
   }
 
   const variantClasses = {
-    default: 'text-[#1A1A2E]',
-    lemon:   'text-[#FFE135]',
+    default: 'text-[#191512]',
+    lemon:   'text-[#E7C44D]',
     white:   'text-white',
   }
 
   return (
     <span
       className={cn(
-        'font-nunito font-[800] tabular-nums',
+        'font-sans font-[800] tabular-nums',
         sizeClasses[size],
         variantClasses[variant],
         className

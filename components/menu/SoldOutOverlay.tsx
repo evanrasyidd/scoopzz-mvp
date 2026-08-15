@@ -23,8 +23,8 @@ export default function SoldOutOverlay({ className }: SoldOutOverlayProps) {
       )}
     >
       <div className="flex flex-col items-center gap-1">
-        <span className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/50 bg-[#E0E0E0] px-3 py-1.5 rounded-[3px]">
-          Sold Out
+        <span className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/75 bg-[#D4C9B5] px-3 py-1.5 rounded-[8px]">
+          Habis
         </span>
       </div>
     </motion.div>

@@ -21,7 +21,7 @@ export default function CartItem({ item }: CartItemProps) {
   const removeItem  = useCartStore((s) => s.removeItem)
 
   // Pick a color from the first flavor's category — fallback to pink
-  const accentColor = '#FF3EA5'
+  const accentColor = '#F2612F'
 
   const lineTotal = item.price * item.qty
 
@@ -32,7 +32,7 @@ export default function CartItem({ item }: CartItemProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -20, height: 0, marginBottom: 0 }}
       transition={{ duration: 0.25 }}
-      className="flex gap-4 p-4 bg-white border border-[#E0E0E0] rounded-[12px]"
+      className="flex gap-4 p-4 bg-white border border-[#D4C9B5] rounded-[16px]"
     >
       {/* Color strip */}
       <div
@@ -44,13 +44,13 @@ export default function CartItem({ item }: CartItemProps) {
       <div className="flex-1 min-w-0 space-y-2">
         {/* Name + format */}
         <div>
-          <h3 className="font-nunito font-[800] text-sm text-[#1A1A2E] leading-tight">
+          <h3 className="font-sans font-[800] text-sm text-[#191512] leading-tight">
             {item.name}
           </h3>
-          <p className="font-nunito text-xs text-[#1A1A2E]/50 mt-0.5">
+          <p className="font-sans text-xs text-[#191512]/75 mt-0.5">
             {item.formatName} · {item.scoopCount} scoop{item.scoopCount > 1 ? 's' : ''}
             {item.type === 'builder' && (
-              <span className="ml-1.5 font-[800] text-[#FF3EA5] text-[10px] uppercase tracking-wider">
+              <span className="ml-1.5 font-[800] text-[#F2612F] text-[10px] uppercase tracking-wider">
                 Custom Build
               </span>
             )}
@@ -63,7 +63,7 @@ export default function CartItem({ item }: CartItemProps) {
             {item.toppingNames.map((name) => (
               <span
                 key={name}
-                className="font-nunito text-[10px] font-[700] bg-[#FFF0F8] text-[#FF3EA5] px-1.5 py-0.5 rounded-[3px]"
+                className="font-sans text-[10px] font-[700] bg-[#F4ECDF] text-[#F2612F] px-1.5 py-0.5 rounded-[8px]"
               >
                 + {name}
               </span>
@@ -74,20 +74,20 @@ export default function CartItem({ item }: CartItemProps) {
         {/* Bottom row: qty + price */}
         <div className="flex items-center justify-between gap-3">
           {/* Qty stepper */}
-          <div className="flex items-center gap-0 border border-[#E0E0E0] rounded-[5px] overflow-hidden">
+          <div className="flex items-center gap-0 border border-[#D4C9B5] rounded-[10px] overflow-hidden">
             <button
               onClick={() => updateQty(item.id, item.qty - 1)}
-              className="w-8 h-8 flex items-center justify-center text-[#1A1A2E]/50 hover:bg-[#F5F5F5] hover:text-[#FF3EA5] transition-colors"
+              className="w-8 h-8 flex items-center justify-center text-[#191512]/70 hover:bg-[#EDE7DC] hover:text-[#F2612F] transition-colors"
               aria-label="Decrease quantity"
             >
               <Minus size={12} strokeWidth={2.5} />
             </button>
-            <span className="w-8 text-center font-nunito font-[800] text-sm text-[#1A1A2E]">
+            <span className="w-8 text-center font-sans font-[800] text-sm text-[#191512]">
               {item.qty}
             </span>
             <button
               onClick={() => updateQty(item.id, item.qty + 1)}
-              className="w-8 h-8 flex items-center justify-center text-[#1A1A2E]/50 hover:bg-[#F5F5F5] hover:text-[#FF3EA5] transition-colors"
+              className="w-8 h-8 flex items-center justify-center text-[#191512]/70 hover:bg-[#EDE7DC] hover:text-[#F2612F] transition-colors"
               aria-label="Increase quantity"
             >
               <Plus size={12} strokeWidth={2.5} />
@@ -97,11 +97,11 @@ export default function CartItem({ item }: CartItemProps) {
           {/* Price */}
           <div className="flex items-center gap-3">
             {item.qty > 1 && (
-              <span className="font-nunito text-xs text-[#1A1A2E]/40">
+              <span className="font-sans text-xs text-[#191512]/60">
                 {formatPrice(item.price)} × {item.qty}
               </span>
             )}
-            <span className="font-nunito font-[800] text-sm text-[#1A1A2E]">
+            <span className="font-sans font-[800] text-sm text-[#191512]">
               {formatPrice(lineTotal)}
             </span>
           </div>
@@ -111,8 +111,8 @@ export default function CartItem({ item }: CartItemProps) {
       {/* Remove button */}
       <button
         onClick={() => removeItem(item.id)}
-        className="self-start flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-[5px] text-[#1A1A2E]/25 hover:text-[#FF3EA5] hover:bg-[#FF3EA5]/8 transition-colors"
-        aria-label={`Remove ${item.name}`}
+        className="self-start flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-[10px] text-[#191512]/70 hover:text-[#F2612F] hover:bg-[#F2612F]/8 transition-colors"
+        aria-label={`Hapus ${item.name}`}
       >
         <Trash2 size={14} />
       </button>

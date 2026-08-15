@@ -62,7 +62,7 @@ export default function ProductGrid() {
   return (
     <div className="space-y-6">
       {/* Sticky filter bar */}
-      <div className="sticky top-16 z-30 bg-[#FAFAFA]/95 backdrop-blur-sm py-3 border-b border-[#E0E0E0] -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-16 z-30 bg-[#EDE7DC]/95 backdrop-blur-sm py-3 border-b border-[#D4C9B5] -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="space-y-2.5">
           {/* Row 1: Category + Search */}
           <div className="flex items-center gap-3">
@@ -92,14 +92,14 @@ export default function ProductGrid() {
         {/* Active filters summary */}
         {(category !== 'all' || format !== 'all' || search) && (
           <div className="flex items-center gap-2 mt-2">
-            <span className="font-nunito text-xs text-[#1A1A2E]/45">
-              {filtered.length} result{filtered.length !== 1 ? 's' : ''}
+            <span className="font-sans text-xs text-[#191512]/70">
+              {filtered.length} hasil
             </span>
             <button
               onClick={() => { setCategory('all'); setFormat('all'); setSearch('') }}
-              className="font-nunito font-[700] text-xs text-[#FF3EA5] hover:underline"
+              className="font-sans font-[700] text-xs text-[#F2612F] hover:underline"
             >
-              Clear all
+              Hapus filter
             </button>
           </div>
         )}
@@ -115,10 +115,10 @@ export default function ProductGrid() {
             exit={{ opacity: 0 }}
           >
             <EmptyState
-              title="No results found"
-              description={`No ice cream matches "${search || 'your filters'}". Try a different flavor or category.`}
+              title="Tidak ada hasil"
+              description={`Belum ada es krim yang cocok dengan "${search || 'filter kamu'}". Coba ganti rasa atau kategorinya.`}
               action={{
-                label: 'Clear Filters',
+                label: 'Reset Filter',
                 onClick: () => { setCategory('all'); setFormat('all'); setSearch('') },
               }}
             />

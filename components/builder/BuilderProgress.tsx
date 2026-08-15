@@ -10,10 +10,10 @@ import { cn } from '@/lib/utils'
 import type { BuilderStep } from '@/stores/builder.store'
 
 const STEPS: { step: BuilderStep; label: string; short: string }[] = [
-  { step: 1, label: 'Choose Format', short: 'Format' },
-  { step: 2, label: 'Scoop Count',   short: 'Scoops' },
-  { step: 3, label: 'Pick Flavors',  short: 'Flavors' },
-  { step: 4, label: 'Add Toppings',  short: 'Toppings' },
+  { step: 1, label: 'Pilih Format',  short: 'Format' },
+  { step: 2, label: 'Jumlah Scoop',  short: 'Scoop' },
+  { step: 3, label: 'Pilih Rasa',    short: 'Rasa' },
+  { step: 4, label: 'Tambahan',      short: 'Topping' },
 ]
 
 interface BuilderProgressProps {
@@ -56,12 +56,12 @@ export default function BuilderProgress({
                   }}
                   transition={{ duration: 0.2 }}
                   className={cn(
-                    'w-9 h-9 rounded-full flex items-center justify-center border-2 font-nunito font-[800] text-sm transition-colors',
+                    'w-9 h-9 rounded-full flex items-center justify-center border-2 font-sans font-[800] text-sm transition-colors',
                     isActive
-                      ? 'bg-[#FF3EA5] border-[#FF3EA5] text-white'
+                      ? 'bg-[#F2612F] border-[#F2612F] text-white'
                       : isCompleted
-                      ? 'bg-[#3DFFC0] border-[#3DFFC0] text-[#1A1A2E]'
-                      : 'bg-white border-[#E0E0E0] text-[#1A1A2E]/35'
+                      ? 'bg-[#B9C849] border-[#B9C849] text-[#191512]'
+                      : 'bg-white border-[#D4C9B5] text-[#191512]/35'
                   )}
                 >
                   {isCompleted && !isActive ? (
@@ -74,24 +74,24 @@ export default function BuilderProgress({
                 {/* Label */}
                 <span
                   className={cn(
-                    'hidden sm:block font-nunito font-[700] text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors',
+                    'hidden sm:block font-sans font-[700] text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors',
                     isActive
-                      ? 'text-[#FF3EA5]'
+                      ? 'text-[#F2612F]'
                       : isCompleted
-                      ? 'text-[#1A1A2E]/60'
-                      : 'text-[#1A1A2E]/30'
+                      ? 'text-[#191512]/60'
+                      : 'text-[#191512]/30'
                   )}
                 >
                   {label}
                 </span>
                 <span
                   className={cn(
-                    'sm:hidden font-nunito font-[700] text-[10px] uppercase tracking-wider whitespace-nowrap transition-colors',
+                    'sm:hidden font-sans font-[700] text-[10px] uppercase tracking-wider whitespace-nowrap transition-colors',
                     isActive
-                      ? 'text-[#FF3EA5]'
+                      ? 'text-[#F2612F]'
                       : isCompleted
-                      ? 'text-[#1A1A2E]/60'
-                      : 'text-[#1A1A2E]/30'
+                      ? 'text-[#191512]/60'
+                      : 'text-[#191512]/30'
                   )}
                 >
                   {short}
@@ -100,9 +100,9 @@ export default function BuilderProgress({
 
               {/* Connector line */}
               {i < STEPS.length - 1 && (
-                <div className="flex-1 mx-2 sm:mx-3 h-0.5 relative overflow-hidden rounded-full bg-[#E0E0E0]">
+                <div className="flex-1 mx-2 sm:mx-3 h-0.5 relative overflow-hidden rounded-full bg-[#D4C9B5]">
                   <motion.div
-                    className="absolute inset-y-0 left-0 bg-[#3DFFC0]"
+                    className="absolute inset-y-0 left-0 bg-[#B9C849]"
                     initial={{ width: 0 }}
                     animate={{ width: step < currentStep ? '100%' : '0%' }}
                     transition={{ duration: 0.35, ease: 'easeInOut' }}

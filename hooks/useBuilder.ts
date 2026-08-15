@@ -11,14 +11,20 @@ export function useBuilder() {
   const canProceed = store.canProceed()
 
   const stepLabels: Record<number, string> = {
-    1: 'Choose Format',
-    2: 'Pick Scoops',
-    3: 'Pick Flavors',
-    4: 'Add Toppings',
+    1: 'Pilih Format',
+    2: 'Jumlah Scoop',
+    3: 'Pilih Rasa',
+    4: 'Tambahan',
   }
 
-  const completedSteps = [1, 2, 3, 4].filter((s) =>
-    store.isStepComplete(s as 1 | 2 | 3 | 4)
+  // A step counts as "completed" only once the user has actually
+  // moved past it (s < currentStep) AND its input is valid. Using
+  // isStepComplete() alone would mark steps as done prematurely —
+  // e.g. "Jumlah Scoop" is always valid (default scoopCount = 1) and
+  // "Tambahan" is optional, so they'd show a checkmark before ever
+  // being reached.
+  const completedSteps = [1, 2, 3, 4].filter(
+    (s) => s < store.currentStep && store.isStepComplete(s as 1 | 2 | 3 | 4)
   )
 
   return {

@@ -43,32 +43,32 @@ export default function FlavorChip({
       exit={{ opacity: 0, scale: 0.85 }}
       transition={{ duration: 0.2 }}
       className={cn(
-        'relative inline-flex items-center rounded-[99px] border font-nunito font-[700] select-none',
+        'relative inline-flex items-center rounded-[99px] border font-sans font-[700] select-none',
         sizeClasses[size],
         isSoldOut
-          ? 'bg-[#F5F5F5] border-[#E0E0E0] text-[#AAAAAA] cursor-not-allowed'
-          : 'bg-white border-[#E0E0E0] text-[#1A1A2E] cursor-default',
+          ? 'bg-[#EDE7DC] border-[#D4C9B5] text-[#A8977E] cursor-not-allowed'
+          : 'bg-white border-[#D4C9B5] text-[#191512] cursor-default',
         className
       )}
     >
       {/* Color dot */}
       <span
         className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-        style={{ backgroundColor: isSoldOut ? '#CCCCCC' : color }}
+        style={{ backgroundColor: isSoldOut ? '#C9BCA4' : color }}
       />
 
       {/* Name */}
-      <span className={cn(isSoldOut && 'line-through decoration-[#AAAAAA]')}>
+      <span className={cn(isSoldOut && 'line-through decoration-[#A8977E]')}>
         {flavor.name}
       </span>
 
       {/* Category label (optional) */}
       {showCategory && !isSoldOut && (
         <span
-          className="font-nunito font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[3px] ml-0.5"
+          className="font-sans font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[8px] ml-0.5"
           style={{
             backgroundColor: `${color}22`,
-            color: isLight ? '#1A1A2E' : color,
+            color: isLight ? '#191512' : color,
           }}
         >
           {flavor.category.replace('-', ' ')}
@@ -77,15 +77,15 @@ export default function FlavorChip({
 
       {/* Seasonal badge */}
       {isSeasonal && !isSoldOut && (
-        <span className="font-nunito font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[3px] bg-[#FF8C42]/15 text-[#FF8C42] ml-0.5">
-          Seasonal
+        <span className="font-sans font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[8px] bg-[#C4783C]/15 text-[#C4783C] ml-0.5">
+          Musiman
         </span>
       )}
 
       {/* Sold out label */}
       {isSoldOut && (
-        <span className="font-nunito font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[3px] bg-[#E0E0E0] text-[#AAAAAA]">
-          Sold Out
+        <span className="font-sans font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[8px] bg-[#D4C9B5] text-[#A8977E]">
+          Habis
         </span>
       )}
     </motion.div>

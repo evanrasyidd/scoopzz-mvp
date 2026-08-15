@@ -1,171 +1,231 @@
 'use client'
 
 // ============================================================
-// SCOOPZZ! — Hero Section
+// SCOOPZZ! — Hero Section (typography-driven)
 // ============================================================
 
+import { useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import ScoopyMascot from '@/components/shared/ScoopyMascot'
+import { ArrowRight } from 'lucide-react'
+import { gsap, useGSAP, ScrambleTextPlugin } from '@/lib/gsap'
+import MagneticButton from '@/components/shared/MagneticButton'
 
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 32 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
-}
+const WEIRD_WORDS = ['CORN + CHEESE', 'SALTED EGG', 'UBE COCONUT', 'PANDAN TOASTY']
 
 export default function HeroSection() {
+  const root = useRef<HTMLDivElement>(null)
+
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(root)
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduced) return
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      // Big wordmark slams in, char by char
+      tl.fromTo(
+        q('.hero-char'),
+        { yPercent: 130, rotate: 6, autoAlpha: 0 },
+        {
+          yPercent: 0,
+          rotate: 0,
+          autoAlpha: 1,
+          stagger: 0.045,
+          duration: 0.7,
+          ease: 'back.out(1.6)',
+        }
+      )
+      // Sticker tags pop
+      tl.fromTo(
+        q('.hero-tag'),
+        { scale: 0, rotate: -12, autoAlpha: 0 },
+        {
+          scale: 1,
+          rotate: 0,
+          autoAlpha: 1,
+          stagger: 0.08,
+          duration: 0.45,
+          ease: 'back.out(2.5)',
+        },
+        '-=0.4'
+      )
+      // Sub copy
+      tl.fromTo(
+        q('.hero-sub'),
+        { y: 20, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.5 },
+        '-=0.25'
+      )
+      // CTAs
+      tl.fromTo(
+        q('.hero-cta'),
+        { y: 24, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.45 },
+        '-=0.3'
+      )
+      // Corner sticker pops
+      tl.fromTo(
+        q('.hero-sticker'),
+        { scale: 0, rotate: 0, autoAlpha: 0 },
+        { scale: 1, rotate: 4, autoAlpha: 1, duration: 0.45, ease: 'back.out(2.2)' },
+        '-=0.25'
+      )
+      // Background halftone word drifts up slow
+      tl.fromTo(
+        q('.hero-bgword'),
+        { y: 60 },
+        { y: -20, duration: 1.4, ease: 'power1.out' },
+        '-=0.3'
+      )
+      // Scramble flavor word, cycling forever
+      const el = q('.hero-scramble')[0] as HTMLElement | undefined
+      if (el) {
+        let i = 0
+        const scrambleTl = gsap.timeline({ repeat: -1, repeatDelay: 1.4 })
+        WEIRD_WORDS.forEach((_, idx) => {
+          scrambleTl
+            .to(el, {
+              scrambleText: { text: WEIRD_WORDS[idx], chars: 'XO▲▪︎+%#', speed: 0.7 },
+              duration: 0.8,
+              ease: 'none',
+            })
+            .to({}, { duration: 1.4 })
+        })
+      }
+
+      // ── Scroll-away: as user scrolls past, hero content drifts up + fades,
+      //    background word parallaxes slower for depth ─────────────────
+      gsap.to(q('.hero-inner'), {
+        y: -90,
+        autoAlpha: 0.2,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
+
+      gsap.to(q('.hero-bgword'), {
+        y: 120,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
+
+      // Halftone patch drifts at a different rate (parallax layer)
+      gsap.to(q('.hero-halftone'), {
+        y: 60,
+        rotate: 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
+    },
+    { scope: root }
+  )
+
+  const letters = "WE'RE NOT"
+  const letters2 = 'BORING.'
+
   return (
     <section
-      className="relative min-h-[100svh] bg-[#FF3EA5] flex items-center overflow-hidden"
+      ref={root}
+      className="relative min-h-[100svh] bg-[#E7C44D] flex items-center overflow-hidden"
       aria-label="Hero"
     >
-      {/* Background blobs — pure CSS, no gradients visible as bands */}
+      {/* Background word */}
       <div
-        className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
+        className="hero-bgword pointer-events-none absolute bottom-[-4vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap"
       >
-        {/* Lemon circle top-right */}
-        <div
-          className="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full opacity-20"
-          style={{ backgroundColor: '#FFE135' }}
-        />
-        {/* Mint circle bottom-left */}
-        <div
-          className="absolute -bottom-20 -left-20 w-[320px] h-[320px] rounded-full opacity-15"
-          style={{ backgroundColor: '#3DFFC0' }}
-        />
-        {/* Dark dot pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: 'radial-gradient(#1A1A2E 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
+        <span className="font-display text-[24vw] leading-none text-[#191512]/[0.04] tracking-tight">
+          SCOOPZZ!
+        </span>
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          {/* Left — text */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="show"
-            className="flex flex-col gap-6"
-          >
-            {/* Headline */}
-            <motion.h1
-              variants={itemVariants}
-              className="font-display text-[72px] sm:text-[88px] lg:text-[96px] text-[#FFE135] leading-[0.92] tracking-wide"
-            >
-              LIFE'S TOO
-              <br />
-              SHORT FOR
-              <br />
-              <span className="text-white">BORING</span>
-              <br />
-              ICE CREAM.
-            </motion.h1>
+      {/* Halftone patch */}
+      <div aria-hidden="true" className="hero-halftone halftone absolute top-16 right-8 w-40 h-40 rounded-full opacity-40" />
 
-            {/* Tagline */}
-            <motion.p
-              variants={itemVariants}
-              className="font-nunito text-white/80 text-base sm:text-lg max-w-md leading-relaxed"
-            >
-              Build your perfect scoop, explore bold flavors, or go full custom.
-              Checkout online — easy, fast, secure.
-            </motion.p>
+      <div className="hero-inner relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full py-20">
+        {/* Tag row */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          <span className="hero-tag inline-block bg-[#191512] text-[#EDE7DC] font-mono font-[700] text-[11px] tracking-widest px-3 py-1.5 rotate-[-2deg]">
+            BATCH KECIL
+          </span>
+          <span className="hero-tag inline-block bg-[#F2612F] text-[#191512] font-mono font-[700] text-[11px] tracking-widest px-3 py-1.5 rotate-[1.5deg]">
+            BAHAN ASLI
+          </span>
+          <span className="hero-tag inline-block border-2 border-[#191512] text-[#191512] font-mono font-[700] text-[11px] tracking-widest px-3 py-1.5 rotate-[-1deg]">
+            DEPOK · SEJAK 2022
+          </span>
+        </div>
 
-            {/* CTAs */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap gap-3"
-            >
-              <Link
-                href="/builder"
-                className="font-nunito font-[800] text-sm px-6 py-3 rounded-[5px] bg-[#1A1A2E] text-[#FFE135] hover:bg-[#2a2a4e] transition-colors"
-              >
-                Build Your Scoop →
-              </Link>
-              <Link
-                href="/menu"
-                className="font-nunito font-[800] text-sm px-6 py-3 rounded-[5px] border-2 border-white text-white hover:bg-white hover:text-[#FF3EA5] transition-colors"
-              >
-                See Menu
-              </Link>
-            </motion.div>
+        {/* Headline */}
+        <h1 className="font-display text-[16vw] sm:text-[11vw] lg:text-[120px] text-[#191512] leading-[0.9] tracking-tight">
+          <span className="block overflow-hidden">
+            {letters.split('').map((ch, i) => (
+              <span key={i} aria-hidden="true" className="hero-char inline-block">
+                {ch}
+              </span>
+            ))}
+            <span className="inline-block w-4" aria-hidden="true" />
+          </span>
+          <span className="block overflow-hidden">
+            {letters2.split('').map((ch, i) => (
+              <span key={i} aria-hidden="true" className="hero-char inline-block text-[#D6472B]">
+                {ch}
+              </span>
+            ))}
+          </span>
+        </h1>
 
-            {/* Social proof micro-copy */}
-            <motion.p
-              variants={itemVariants}
-              className="font-nunito text-white/50 text-xs"
-            >
-              Follow{' '}
-              <a
-                href="https://instagram.com/scoopzz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/80 hover:text-white underline underline-offset-2 transition-colors"
-              >
-                @scoopzz
-              </a>{' '}
-              for daily flavor drops
-            </motion.p>
-          </motion.div>
+        {/* Scrambled flavor word — marker style */}
+        <div className="mt-6 flex items-center gap-3">
+          <p className="font-marker text-lg sm:text-xl text-[#191512] rotate-[-1.5deg]">
+            tapi rasa kita:
+          </p>
+          <p className="hero-scramble font-display text-[24px] sm:text-[34px] text-[#D6472B]">
+            {WEIRD_WORDS[0]}
+          </p>
+        </div>
 
-          {/* Right — Scoopy squad */}
-          <motion.div
-            initial={{ opacity: 0, x: 40, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
-            className="flex justify-center lg:justify-end"
-          >
-            <div className="relative w-full max-w-[480px] h-[380px] sm:h-[420px]">
-              {/* Glow ring behind mascots */}
-              <div
-                className="absolute inset-0 rounded-full scale-75 translate-y-8"
-                style={{
-                  background: 'radial-gradient(circle, rgba(255,225,53,0.3) 0%, transparent 70%)',
-                }}
-              />
+        {/* Sub copy */}
+        <p className="hero-sub font-sans text-[#191512]/85 text-base sm:text-lg max-w-md leading-relaxed mt-4">
+          Buah asli, butter yang beneran, dan rasa yang nggak bakal kamu temuin di
+          tempat lain. Racik scoop impianmu — atau biarin kita, kami tau yang terbaik.
+        </p>
 
-              {/* Back-left mascot — sad, smaller, faded */}
-              <motion.div
-                className="absolute left-0 sm:left-4 bottom-2 z-0"
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-              >
-                <ScoopyMascot pose="sad" size={110} animate={false} className="opacity-70" />
-              </motion.div>
+        {/* CTAs */}
+        <div className="flex flex-wrap gap-3 mt-7">
+          <MagneticButton>
+            <Link href="/builder" className="btn-primary text-sm">
+              Racik Es Krim
+              <ArrowRight size={15} />
+            </Link>
+          </MagneticButton>
+          <MagneticButton>
+            <Link href="/menu" className="btn-secondary text-sm">
+              Lihat Menu
+            </Link>
+          </MagneticButton>
+        </div>
 
-              {/* Back-right mascot — celebrate, smaller, faded */}
-              <motion.div
-                className="absolute right-0 sm:right-2 top-2 z-0"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-              >
-                <ScoopyMascot pose="celebrate" size={120} animate={false} className="opacity-80" />
-              </motion.div>
-
-              {/* Main mascot — wave, big, centered */}
-              <div className="absolute inset-0 flex items-center justify-center z-10">
-                <ScoopyMascot pose="wave" size={340} animate />
-              </div>
-            </div>
-          </motion.div>
+        {/* Corner sticker */}
+        <div className="hero-sticker absolute bottom-6 right-6 hidden sm:block rotate-[4deg] bg-[#E8557E] border-2 border-[#191512] px-4 py-2 shadow-[4px_4px_0_#191512]">
+          <p className="font-marker text-sm text-[#191512]">bukan es krim biasa.</p>
         </div>
       </div>
-
-      {/* Bottom hard cut border */}
-      <div className="absolute bottom-0 left-0 right-0 h-3 bg-[#FAFAFA]" />
     </section>
   )
 }

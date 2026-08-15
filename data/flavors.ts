@@ -9,11 +9,17 @@ import type { Flavor, CategoryId } from '@/types/product'
 // ------------------------------------------------------------------
 
 export const COLORS = {
-  pinkPunch:     '#FF3EA5',
-  electricLemon: '#FFE135',
-  spearmint:     '#3DFFC0',
-  midnight:      '#1A1A2E',
-  iceWhite:      '#FAFAFA',
+  paper:      '#EDE7DC',
+  paperLight: '#F7F2E9',
+  ink:        '#191512',
+  inkSoft:    '#3A342C',
+  rust:       '#D6472B',
+  orange:     '#F2612F',
+  pink:       '#E8557E',
+  lime:       '#B9C849',
+  blue:       '#3A62B4',
+  purple:     '#7A5AA8',
+  yellow:     '#E7C44D',
 } as const
 
 // ------------------------------------------------------------------
@@ -21,11 +27,11 @@ export const COLORS = {
 // ------------------------------------------------------------------
 
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
-  'classic-hits':  '#FF3EA5', // Pink Punch
-  'fruity-fresh':  '#3DFFC0', // Spearmint
-  'indulge-mode':  '#FFE135', // Electric Lemon
-  'weird-wild':    '#B06EFF', // Purple
-  'seasonal':      '#FF8C42', // Coral
+  'classic-hits':  '#F2612F', // Safety orange
+  'fruity-fresh':  '#E8557E', // Marker pink
+  'indulge-mode':  '#7A5AA8', // Purple
+  'weird-wild':    '#B9C849', // Spray lime
+  'seasonal':      '#3A62B4', // Marker blue
 }
 
 export const CATEGORY_NAMES: Record<CategoryId, string> = {

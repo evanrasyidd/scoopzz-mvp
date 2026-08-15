@@ -28,15 +28,15 @@ function AdminShell({ children, role }: { children: React.ReactNode; role: 'admi
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5]">
+    <div className="min-h-screen bg-[#EDE7DC]">
       {/* Top nav */}
-      <header className="bg-[#1A1A2E] h-12 flex items-center px-4 sm:px-6 gap-4 fixed top-0 left-0 right-0 z-40">
+      <header className="bg-[#191512] h-12 flex items-center px-4 sm:px-6 gap-4 fixed top-0 left-0 right-0 z-40 border-b-2 border-[#F2612F]">
         {/* Logo */}
-        <span className="font-display text-[22px] text-[#FFE135] leading-none">
+        <span className="font-display text-[22px] text-[#E7C44D] leading-none">
           SCOOPZZ!
         </span>
-        <span className="font-nunito font-[700] text-[10px] uppercase tracking-widest text-white/25 border border-white/15 px-2 py-0.5 rounded-[3px]">
-          {role === 'admin' ? 'Admin' : 'POS'}
+        <span className="font-mono font-[700] text-[10px] tracking-widest text-white/25 border border-white/15 px-2 py-0.5 rounded-[8px]">
+          {role === 'admin' ? 'ADMIN' : 'POS'}
         </span>
 
         <div className="flex-1" />
@@ -48,7 +48,7 @@ function AdminShell({ children, role }: { children: React.ReactNode; role: 'admi
               key={link.href}
               href={link.href}
               className={cn(
-                'flex items-center gap-1.5 font-nunito font-[700] text-xs px-3 py-1.5 rounded-[5px] transition-colors',
+                'flex items-center gap-1.5 font-sans font-[700] text-xs px-3 py-1.5 rounded-[10px] transition-colors',
                 pathname === link.href
                   ? 'bg-white/15 text-white'
                   : 'text-white/50 hover:text-white hover:bg-white/10'
@@ -63,10 +63,10 @@ function AdminShell({ children, role }: { children: React.ReactNode; role: 'admi
         {/* Logout */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-1.5 font-nunito font-[700] text-xs text-white/40 hover:text-[#FF3EA5] transition-colors"
+          className="flex items-center gap-1.5 font-sans font-[700] text-xs text-white/40 hover:text-[#F2612F] transition-colors"
         >
           <LogOut size={13} />
-          <span className="hidden sm:inline">Logout</span>
+          <span className="hidden sm:inline">Keluar</span>
         </button>
       </header>
 
@@ -93,8 +93,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-[#1A1A2E] flex items-center justify-center">
-        <span className="font-display text-[32px] text-[#FFE135] animate-pulse">SCOOPZZ!</span>
+      <div className="min-h-screen bg-[#191512] flex items-center justify-center">
+        <span className="font-display text-[32px] text-[#E7C44D] animate-pulse">SCOOPZZ!</span>
       </div>
     )
   }

@@ -61,7 +61,7 @@ export default function POSProductGrid({ onAddItem }: POSProductGridProps) {
         <div className="flex gap-1.5 overflow-x-auto scrollbar-hide pb-1">
           {ALL_CATS.map((cat) => {
             const isActive = activeCategory === cat
-            const color = cat !== 'all' ? CATEGORY_COLORS[cat] : '#FF3EA5'
+            const color = cat !== 'all' ? CATEGORY_COLORS[cat] : '#F2612F'
             const count = cat === 'all'
               ? PRODUCTS.filter((p) => p.isAvailable).length
               : PRODUCTS.filter((p) => p.isAvailable && p.categoryId === cat).length
@@ -71,17 +71,17 @@ export default function POSProductGrid({ onAddItem }: POSProductGridProps) {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={cn(
-                  'flex-shrink-0 flex items-center gap-1.5 font-nunito font-[800] text-xs px-3 py-2 rounded-[99px] border transition-colors whitespace-nowrap',
+                  'flex-shrink-0 flex items-center gap-1.5 font-sans font-[800] text-xs px-3 py-2 rounded-[99px] border transition-colors whitespace-nowrap',
                   isActive
                     ? 'text-white border-transparent'
-                    : 'bg-white border-[#E0E0E0] text-[#1A1A2E]/55 hover:border-[#FF3EA5]/40'
+                    : 'bg-white border-[#D4C9B5] text-[#191512]/55 hover:border-[#F2612F]/40'
                 )}
                 style={isActive ? { backgroundColor: color, borderColor: color } : undefined}
               >
                 {cat === 'all' ? 'All' : CATEGORY_NAMES[cat]}
                 <span className={cn(
-                  'font-nunito text-[10px] px-1.5 py-0.5 rounded-full',
-                  isActive ? 'bg-black/15 text-white' : 'bg-[#F0F0F0] text-[#1A1A2E]/40'
+                  'font-sans text-[10px] px-1.5 py-0.5 rounded-full',
+                  isActive ? 'bg-black/15 text-white' : 'bg-[#EFE6D4] text-[#191512]/70'
                 )}>
                   {count}
                 </span>
@@ -104,7 +104,7 @@ export default function POSProductGrid({ onAddItem }: POSProductGridProps) {
                 onClick={() => handleTap(product.id)}
                 whileTap={{ scale: 0.93 }}
                 transition={{ duration: 0.1 }}
-                className="relative flex flex-col items-start gap-2 p-3 rounded-[10px] bg-white border border-[#E8E8E8] text-left hover:border-[#FF3EA5]/40 active:bg-[#FF3EA5]/5 transition-colors group"
+                className="relative flex flex-col items-start gap-2 p-3 rounded-[14px] bg-white border border-[#D4C9B5] text-left hover:border-[#F2612F]/40 active:bg-[#F2612F]/5 transition-colors group"
               >
                 {/* Color strip */}
                 <div
@@ -113,27 +113,27 @@ export default function POSProductGrid({ onAddItem }: POSProductGridProps) {
                 />
 
                 {/* Name */}
-                <p className="font-nunito font-[800] text-xs text-[#1A1A2E] leading-tight group-hover:text-[#FF3EA5] transition-colors line-clamp-2">
+                <p className="font-sans font-[800] text-xs text-[#191512] leading-tight group-hover:text-[#F2612F] transition-colors line-clamp-2">
                   {product.name}
                 </p>
 
                 {/* Category badge */}
                 <span
-                  className="font-nunito font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[3px]"
+                  className="font-sans font-[800] text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[8px]"
                   style={{
                     backgroundColor: `${color}18`,
-                    color: isLight ? '#1A1A2E' : color,
+                    color: isLight ? '#191512' : color,
                   }}
                 >
                   {CATEGORY_NAMES[product.categoryId]}
                 </span>
 
                 {/* Price + add */}
-                <div className="w-full flex items-center justify-between mt-auto pt-1 border-t border-[#F0F0F0]">
-                  <span className="font-nunito font-[800] text-sm text-[#1A1A2E]">
+                <div className="w-full flex items-center justify-between mt-auto pt-1 border-t border-[#EFE6D4]">
+                  <span className="font-sans font-[800] text-sm text-[#191512]">
                     {formatPrice(product.basePrice)}
                   </span>
-                  <div className="w-7 h-7 rounded-[5px] bg-[#FF3EA5] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="w-7 h-7 rounded-[10px] bg-[#F2612F] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Plus size={13} className="text-white" strokeWidth={2.5} />
                   </div>
                 </div>

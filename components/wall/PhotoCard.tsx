@@ -6,7 +6,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Heart, Instagram } from 'lucide-react'
+import { Heart, Instagram, Camera } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CATEGORY_COLORS } from '@/data/flavors'
 import type { CategoryId } from '@/types/product'
@@ -25,11 +25,11 @@ export interface WallPhoto {
 function PhotoArt({ colorIndex, category }: { colorIndex: number; category: CategoryId }) {
   const base  = CATEGORY_COLORS[category]
   const palettes = [
-    { bg: `${base}15`, scoop1: base, scoop2: '#FFE135', cone: '#FFE135' },
-    { bg: '#1A1A2E',   scoop1: base, scoop2: '#FAFAFA', cone: '#FFE135' },
-    { bg: '#FFE135',   scoop1: base, scoop2: '#FF3EA5', cone: '#1A1A2E' },
-    { bg: '#3DFFC0',   scoop1: base, scoop2: '#FAFAFA', cone: '#FF3EA5' },
-    { bg: '#FF3EA5',   scoop1: '#FFE135', scoop2: '#FAFAFA', cone: '#FFE135' },
+    { bg: `${base}15`, scoop1: base, scoop2: '#E7C44D', cone: '#E7C44D' },
+    { bg: '#191512',   scoop1: base, scoop2: '#EDE7DC', cone: '#E7C44D' },
+    { bg: '#E7C44D',   scoop1: base, scoop2: '#F2612F', cone: '#191512' },
+    { bg: '#B9C849',   scoop1: base, scoop2: '#EDE7DC', cone: '#F2612F' },
+    { bg: '#F2612F',   scoop1: '#E7C44D', scoop2: '#EDE7DC', cone: '#E7C44D' },
   ]
   const p = palettes[colorIndex % palettes.length]
 
@@ -81,10 +81,10 @@ function PhotoArt({ colorIndex, category }: { colorIndex: number; category: Cate
 
       {/* Username watermark */}
       <div
-        className="absolute bottom-2 left-2 font-nunito font-[800] text-[10px] opacity-40"
-        style={{ color: p.scoop1 === '#FFE135' ? '#1A1A2E' : '#FAFAFA' }}
+        className="absolute bottom-2 left-2 font-sans font-[800] text-[10px] opacity-40"
+        style={{ color: p.scoop1 === '#E7C44D' ? '#191512' : '#EDE7DC' }}
       >
-        📸
+        <Camera size={10} />
       </div>
     </div>
   )
@@ -115,10 +115,6 @@ export default function PhotoCard({ photo, index }: PhotoCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.35, delay: (index % 6) * 0.06 }}
       className="card group overflow-hidden"
     >
       {/* Photo area */}
@@ -133,7 +129,7 @@ export default function PhotoCard({ photo, index }: PhotoCardProps) {
             rel="noopener noreferrer"
             className="opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           >
-            <div className="bg-white/90 text-[#FF3EA5] p-2.5 rounded-full">
+            <div className="bg-white/90 text-[#F2612F] p-2.5 rounded-full">
               <Instagram size={18} />
             </div>
           </a>
@@ -144,7 +140,7 @@ export default function PhotoCard({ photo, index }: PhotoCardProps) {
       <div className="p-3 space-y-2">
         {/* Username + like */}
         <div className="flex items-center justify-between gap-2">
-          <span className="font-nunito font-[800] text-xs text-[#1A1A2E]">
+          <span className="font-sans font-[800] text-xs text-[#191512]">
             @{photo.username}
           </span>
           <button
@@ -161,14 +157,14 @@ export default function PhotoCard({ photo, index }: PhotoCardProps) {
                 className={cn(
                   'transition-colors',
                   liked
-                    ? 'fill-[#FF3EA5] text-[#FF3EA5]'
-                    : 'text-[#1A1A2E]/25 group-hover/like:text-[#FF3EA5]'
+                    ? 'fill-[#F2612F] text-[#F2612F]'
+                    : 'text-[#191512]/70 group-hover/like:text-[#F2612F]'
                 )}
               />
             </motion.div>
             <span className={cn(
-              'font-nunito font-[700] text-[11px] transition-colors',
-              liked ? 'text-[#FF3EA5]' : 'text-[#1A1A2E]/35'
+              'font-sans font-[700] text-[11px] transition-colors',
+              liked ? 'text-[#F2612F]' : 'text-[#191512]/55'
             )}>
               {likeCount}
             </span>
@@ -176,7 +172,7 @@ export default function PhotoCard({ photo, index }: PhotoCardProps) {
         </div>
 
         {/* Caption */}
-        <p className="font-nunito text-xs text-[#1A1A2E]/55 leading-relaxed line-clamp-2">
+        <p className="font-sans text-xs text-[#191512]/80 leading-relaxed line-clamp-2">
           {photo.caption}
         </p>
       </div>

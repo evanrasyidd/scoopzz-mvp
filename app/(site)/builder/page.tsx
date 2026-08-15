@@ -89,21 +89,22 @@ export default function BuilderPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#EDE7DC]">
       {/* Page header */}
-      <div className="bg-[#FF3EA5] py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-white/60 mb-1">
-            Customize Your Scoop
+      <div className="bg-[#F2612F] py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div aria-hidden="true" className="halftone absolute inset-0 opacity-20" />
+        <div className="relative max-w-7xl mx-auto">
+          <p className="inline-block bg-[#191512] text-[#E7C44D] font-mono font-[700] text-[11px] tracking-widest px-3 py-1 rotate-[-1deg] mb-2">
+            Racik Sendiri
           </p>
-          <h1 className="font-display text-[52px] sm:text-[64px] text-[#FFE135] leading-none">
-            BUILD YOURS
+          <h1 className="font-display text-[52px] sm:text-[64px] text-[#191512] leading-[0.9]">
+            RACIK ES KRIM
           </h1>
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="bg-white border-b border-[#E0E0E0] px-4 sm:px-6 lg:px-8 py-5">
+      <div className="bg-[#F7F2E9] border-b-2 border-[#191512] px-4 sm:px-6 lg:px-8 py-5">
         <div className="max-w-7xl mx-auto">
           <BuilderProgress
             currentStep={builder.currentStep}

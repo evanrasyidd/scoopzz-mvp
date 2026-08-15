@@ -2,8 +2,9 @@
 // SCOOPZZ! — Public Site Layout
 // ============================================================
 
-import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import FloatingActions from '@/components/layout/FloatingActions'
+import SmoothScroll from '@/components/layout/SmoothScroll'
 
 export default function SiteLayout({
   children,
@@ -11,12 +12,10 @@ export default function SiteLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
-      <Navbar />
-      <main className="min-h-[calc(100svh-64px)]">
-        {children}
-      </main>
+    <SmoothScroll>
+      <main>{children}</main>
       <Footer />
-    </>
+      <FloatingActions />
+    </SmoothScroll>
   )
 }

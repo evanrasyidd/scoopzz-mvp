@@ -6,8 +6,8 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
-import { X, MessageCircle } from 'lucide-react'
-import ScoopyMascot from '@/components/shared/ScoopyMascot'
+import { X, MessageCircle, Phone, ClipboardList, CheckCircle2 } from 'lucide-react'
+import IceCreamArt from '@/components/shared/IceCreamArt'
 
 interface OrderSentModalProps {
   isOpen: boolean
@@ -58,7 +58,7 @@ export default function OrderSentModal({
               <div className="flex justify-end p-3 pb-0">
                 <button
                   onClick={onClose}
-                  className="w-7 h-7 flex items-center justify-center rounded-full text-[#1A1A2E]/30 hover:text-[#FF3EA5] hover:bg-[#FF3EA5]/8 transition-colors"
+                  className="w-7 h-7 flex items-center justify-center rounded-full text-[#191512]/75 hover:text-[#F2612F] hover:bg-[#F2612F]/8 transition-colors"
                 >
                   <X size={14} />
                 </button>
@@ -66,30 +66,32 @@ export default function OrderSentModal({
 
               {/* Content */}
               <div className="px-6 pb-6 flex flex-col items-center text-center gap-4">
-                <ScoopyMascot pose="celebrate" size={100} animate />
+                <div className="w-28 h-28">
+                  <IceCreamArt color="#E8557E" variant={2} />
+                </div>
 
                 <div className="space-y-1">
-                  <h2 className="font-display text-[36px] text-[#1A1A2E] leading-none">
-                    NICE ONE!
+                  <h2 className="font-display text-[36px] text-[#191512] leading-none">
+                    MANTAP!
                   </h2>
-                  <p className="font-nunito text-sm text-[#1A1A2E]/60 leading-relaxed">
-                    Permintaan <strong className="font-[800] text-[#1A1A2E]">{orderType}</strong> dari{' '}
-                    <strong className="font-[800] text-[#1A1A2E]">{customerName}</strong> sudah kita terima!
+                  <p className="font-sans text-sm text-[#191512]/80 leading-relaxed">
+                    Permintaan <strong className="font-[800] text-[#191512]">{orderType}</strong> dari{' '}
+                    <strong className="font-[800] text-[#191512]">{customerName}</strong> sudah kita terima!
                   </p>
                 </div>
 
-                <div className="w-full bg-[#F8F8F8] rounded-[10px] p-4 space-y-2 text-left">
-                  <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/40">
+                <div className="w-full bg-[#EDE7DC] rounded-[14px] p-4 space-y-2 text-left">
+                  <p className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/70">
                     Langkah Selanjutnya
                   </p>
                   {[
-                    { e: '📞', t: customerPhone ? `Kita hubungi kamu di ${customerPhone}` : 'Tim kita akan menghubungi kamu' },
-                    { e: '📋', t: 'Diskusi detail, preferensi, dan harga final' },
-                    { e: '✅', t: 'Konfirmasi + DP untuk lock tanggal' },
+                    { icon: <Phone size={14} />, t: customerPhone ? `Kita hubungi kamu di ${customerPhone}` : 'Tim kita akan menghubungi kamu' },
+                    { icon: <ClipboardList size={14} />, t: 'Diskusi detail, preferensi, dan harga final' },
+                    { icon: <CheckCircle2 size={14} />, t: 'Konfirmasi + DP untuk lock tanggal' },
                   ].map((s) => (
-                    <div key={s.e} className="flex items-start gap-2.5">
-                      <span className="text-sm mt-0.5">{s.e}</span>
-                      <p className="font-nunito text-xs text-[#1A1A2E]/60 leading-relaxed">{s.t}</p>
+                    <div key={s.t} className="flex items-start gap-2.5">
+                      <span className="text-[#F2612F] mt-0.5 flex-shrink-0">{s.icon}</span>
+                      <p className="font-sans text-xs text-[#191512]/80 leading-relaxed">{s.t}</p>
                     </div>
                   ))}
                 </div>
@@ -98,7 +100,7 @@ export default function OrderSentModal({
                   <Link
                     href="/"
                     onClick={onClose}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-[5px] font-nunito font-[800] text-sm bg-[#FF3EA5] text-white hover:bg-[#e0348e] transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-[10px] font-sans font-[800] text-sm bg-[#F2612F] text-white hover:bg-[#D1541D] transition-colors"
                   >
                     <MessageCircle size={15} />
                     Kembali ke Beranda
@@ -107,7 +109,7 @@ export default function OrderSentModal({
                     href="https://instagram.com/scoopzz"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-nunito font-[700] text-sm text-[#1A1A2E]/40 hover:text-[#FF3EA5] transition-colors"
+                    className="font-sans font-[700] text-sm text-[#191512]/60 hover:text-[#F2612F] transition-colors"
                   >
                     Follow @scoopzz untuk update
                   </a>

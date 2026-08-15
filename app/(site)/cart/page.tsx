@@ -109,7 +109,7 @@ export default function CartPage() {
   // ── Done state — full receipt page ──────────────────────────────
   if (step === 'done' && customerInfo && paymentMethod) {
     return (
-      <div className="min-h-screen bg-[#FAFAFA]">
+      <div className="min-h-screen bg-[#EDE7DC]">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
           <OrderConfirmation
             orderCode={orderCode}
@@ -126,23 +126,23 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#EDE7DC]">
       {/* Page header */}
-      <div className="bg-[#1A1A2E] py-8 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#191512] py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-end justify-between gap-4">
           <div>
-            <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#FF3EA5] mb-1">
-              Review & Checkout
+            <p className="inline-block bg-[#F2612F] text-[#191512] font-mono font-[700] text-[11px] tracking-widest px-3 py-1 rotate-[-1deg] mb-2">
+              Review &amp; Bayar
             </p>
-            <h1 className="font-display text-[52px] sm:text-[64px] text-[#FAFAFA] leading-none">
-              YOUR ORDER
+            <h1 className="font-display text-[52px] sm:text-[64px] text-[#EDE7DC] leading-none">
+              ORDER KAMU
             </h1>
           </div>
           {itemCount > 0 && step === 'review' && (
             <div className="flex items-center gap-2 mb-2">
               <ShoppingBag size={18} className="text-white/40" />
-              <span className="font-nunito font-[800] text-sm text-white/60">
-                {itemCount} item{itemCount !== 1 ? 's' : ''}
+              <span className="font-sans font-[800] text-sm text-white/60">
+                {itemCount} item
               </span>
             </div>
           )}
@@ -153,9 +153,9 @@ export default function CartPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
         {items.length === 0 && step === 'review' ? (
           <EmptyState
-            title="Your cart is empty"
-            description="Looks like you haven't added anything yet. Start building your perfect scoop!"
-            action={{ label: 'Build Your Scoop', href: '/builder' }}
+            title="Keranjang kamu kosong"
+            description="Belum ada apa-apa di sini. Yuk racik scoop paling pas buat kamu!"
+            action={{ label: 'Racik Es Krim', href: '/builder' }}
           />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 items-start">
@@ -179,7 +179,7 @@ export default function CartPage() {
                       </AnimatePresence>
                     </div>
 
-                    <div className="bg-white border border-[#E0E0E0] rounded-[12px] p-4">
+                    <div className="bg-white border border-[#D4C9B5] rounded-[16px] p-4">
                       <DeliveryToggle value={deliveryMode} onChange={setDeliveryMode} />
                     </div>
 
@@ -207,7 +207,7 @@ export default function CartPage() {
                     transition={{ duration: 0.2 }}
                     className="space-y-4"
                   >
-                    <div className="bg-white border border-[#E0E0E0] rounded-[16px] p-6">
+                    <div className="bg-white border border-[#D4C9B5] rounded-[16px] p-6">
                       <CheckoutForm deliveryMode={deliveryMode} onSubmit={handleInfoSubmit} />
                     </div>
                     {/* Mobile-only mini summary */}
@@ -226,7 +226,7 @@ export default function CartPage() {
                     transition={{ duration: 0.2 }}
                     className="space-y-4"
                   >
-                    <div className="bg-white border border-[#E0E0E0] rounded-[16px] p-6">
+                    <div className="bg-white border border-[#D4C9B5] rounded-[16px] p-6">
                       <PaymentMethodSelector
                         total={total}
                         onBack={() => setStep('info')}
@@ -246,7 +246,7 @@ export default function CartPage() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="bg-white border border-[#E0E0E0] rounded-[16px] p-6"
+                    className="bg-white border border-[#D4C9B5] rounded-[16px] p-6"
                   >
                     <PaymentSimulation
                       method={paymentMethod}

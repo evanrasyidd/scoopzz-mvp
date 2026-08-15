@@ -21,7 +21,7 @@ export default function CategoryFilter({
   counts,
 }: CategoryFilterProps) {
   const all: Array<{ id: CategoryId | 'all'; label: string; color?: string }> = [
-    { id: 'all', label: 'All' },
+    { id: 'all', label: 'Semua' },
     ...CATEGORIES.map((id) => ({
       id,
       label: CATEGORY_NAMES[id],
@@ -46,19 +46,19 @@ export default function CategoryFilter({
             whileTap={{ scale: 0.95 }}
             className={cn(
               'relative flex-shrink-0 flex items-center gap-1.5',
-              'font-nunito font-[800] text-xs px-3.5 py-2 rounded-[99px]',
+              'font-sans font-[800] text-xs px-3.5 py-2 rounded-[99px]',
               'border transition-colors duration-150 whitespace-nowrap',
               isActive
                 ? 'border-transparent text-white'
-                : 'border-[#E0E0E0] bg-white text-[#1A1A2E]/60 hover:border-[#FF3EA5] hover:text-[#FF3EA5]'
+                : 'border-[#D4C9B5] bg-white text-[#191512]/75 hover:border-[#F2612F] hover:text-[#F2612F]'
             )}
             style={
               isActive
                 ? {
-                    backgroundColor: cat.color ?? '#FF3EA5',
-                    borderColor: cat.color ?? '#FF3EA5',
+                    backgroundColor: cat.color ?? '#F2612F',
+                    borderColor: cat.color ?? '#F2612F',
                     color:
-                      cat.id === 'indulge-mode' ? '#1A1A2E' : '#ffffff',
+                      cat.id === 'indulge-mode' ? '#191512' : '#F7F2E9',
                   }
                 : undefined
             }
@@ -78,10 +78,10 @@ export default function CategoryFilter({
             {count !== undefined && (
               <span
                 className={cn(
-                  'font-nunito font-[800] text-[9px] px-1.5 py-0.5 rounded-full leading-none',
+                  'font-sans font-[800] text-[9px] px-1.5 py-0.5 rounded-full leading-none',
                   isActive
                     ? 'bg-black/15 text-white'
-                    : 'bg-[#F0F0F0] text-[#1A1A2E]/50'
+                    : 'bg-[#EFE6D4] text-[#191512]/75'
                 )}
               >
                 {count}

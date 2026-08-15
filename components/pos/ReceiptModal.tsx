@@ -57,12 +57,12 @@ export default function ReceiptModal({
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="bg-[#3DFFC0] px-5 py-4 flex items-center justify-between">
+              <div className="bg-[#B9C849] px-5 py-4 flex items-center justify-between">
                 <div>
-                  <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/60">
+                  <p className="font-sans font-[800] text-xs uppercase tracking-widest text-[#191512]/60">
                     Pembayaran Berhasil
                   </p>
-                  <p className="font-display text-[28px] text-[#1A1A2E] leading-none mt-0.5">
+                  <p className="font-display text-[28px] text-[#191512] leading-none mt-0.5">
                     {formatPriceFull(data.total)}
                   </p>
                 </div>
@@ -70,13 +70,13 @@ export default function ReceiptModal({
               </div>
 
               {/* Receipt body */}
-              <div className="px-5 py-4 font-mono text-xs space-y-0.5 border-b border-[#F0F0F0] max-h-[280px] overflow-y-auto">
+              <div className="px-5 py-4 font-mono text-xs space-y-0.5 border-b border-[#EFE6D4] max-h-[280px] overflow-y-auto">
                 {/* Receipt header */}
                 <div className="text-center mb-3">
-                  <p className="font-display text-[20px] text-[#1A1A2E] leading-none tracking-widest">
+                  <p className="font-display text-[20px] text-[#191512] leading-none tracking-widest">
                     SCOOPZZ!
                   </p>
-                  <p className="text-[#1A1A2E]/40 text-[10px]">
+                  <p className="text-[#191512]/70 text-[10px]">
                     Life's too short for boring ice cream.
                   </p>
                 </div>
@@ -84,12 +84,12 @@ export default function ReceiptModal({
                 {/* Lines */}
                 {lines.map((line, i) => {
                   if (line.isDivider) {
-                    return <div key={i} className="border-t border-dashed border-[#E0E0E0] my-1" />
+                    return <div key={i} className="border-t border-dashed border-[#D4C9B5] my-1" />
                   }
                   return (
                     <div
                       key={i}
-                      className={`flex justify-between gap-2 ${line.isBold ? 'font-bold text-[#1A1A2E]' : 'text-[#1A1A2E]/60'}`}
+                      className={`flex justify-between gap-2 ${line.isBold ? 'font-bold text-[#191512]' : 'text-[#191512]/60'}`}
                     >
                       <span className="flex-1 truncate">{line.label}</span>
                       <span className="flex-shrink-0">{line.value}</span>
@@ -99,9 +99,9 @@ export default function ReceiptModal({
 
                 {/* Change highlight */}
                 {data.paymentMethod === 'cash' && (data.change ?? 0) > 0 && (
-                  <div className="mt-2 p-2 bg-[#EDFFF9] rounded-[6px] flex justify-between items-center">
-                    <span className="font-bold text-[#1A1A2E]">KEMBALIAN</span>
-                    <span className="font-bold text-[#1A1A2E]">
+                  <div className="mt-2 p-2 bg-[#E8EDD9] rounded-[12px] flex justify-between items-center">
+                    <span className="font-bold text-[#191512]">KEMBALIAN</span>
+                    <span className="font-bold text-[#191512]">
                       {formatPriceFull(data.change ?? 0)}
                     </span>
                   </div>
@@ -109,9 +109,9 @@ export default function ReceiptModal({
 
                 {/* Footer */}
                 <div className="text-center pt-3 space-y-0.5">
-                  <div className="border-t border-dashed border-[#E0E0E0] mb-2" />
-                  <p className="text-[#1A1A2E]/40">Terima kasih sudah order!</p>
-                  <p className="text-[#1A1A2E]/40">Follow @scoopzz 🍦</p>
+                  <div className="border-t border-dashed border-[#D4C9B5] mb-2" />
+                  <p className="text-[#191512]/70">Terima kasih sudah order!</p>
+                  <p className="text-[#191512]/70">Follow @scoopzz</p>
                 </div>
               </div>
 
@@ -119,14 +119,14 @@ export default function ReceiptModal({
               <div className="p-4 space-y-2">
                 <button
                   onClick={() => printReceipt(data)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-[5px] font-nunito font-[800] text-sm border-2 border-[#1A1A2E] text-[#1A1A2E] hover:bg-[#1A1A2E] hover:text-white transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-[10px] font-sans font-[800] text-sm border-2 border-[#191512] text-[#191512] hover:bg-[#191512] hover:text-white transition-colors"
                 >
                   <Printer size={15} />
                   Print Struk
                 </button>
                 <button
                   onClick={() => { onNewOrder(); onClose() }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-[5px] font-nunito font-[800] text-sm bg-[#FF3EA5] text-white hover:bg-[#e0348e] transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-[10px] font-sans font-[800] text-sm bg-[#F2612F] text-white hover:bg-[#D1541D] transition-colors"
                 >
                   <RotateCcw size={14} />
                   Order Baru

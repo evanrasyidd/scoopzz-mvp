@@ -43,15 +43,15 @@ export default function MobileSummaryBar({
     .join(' + ')
 
   return (
-    <div className="lg:hidden sticky bottom-0 left-0 right-0 -mx-4 sm:-mx-6 mt-8 bg-white border-t border-[#E0E0E0] px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-30">
+    <div className="lg:hidden sticky bottom-0 left-0 right-0 -mx-4 sm:-mx-6 mt-8 bg-[#F7F2E9] border-t border-[#D4C9B5] px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-30">
       <div className="flex items-center justify-between gap-3">
         {/* Live price + context */}
         <div className="min-w-0 flex-1">
-          <p className="font-display text-[24px] text-[#FF3EA5] leading-none">
+          <p className="font-display text-[24px] text-[#F2612F] leading-none">
             {formatPrice(price)}
           </p>
-          <p className="font-nunito text-[11px] text-[#1A1A2E]/45 truncate">
-            {flavorPreview || `${scoopCount} scoop${scoopCount > 1 ? 's' : ''} · ${filledCount}/${flavors.length} flavor dipilih`}
+          <p className="font-sans text-[11px] text-[#191512]/70 truncate">
+            {flavorPreview || `${scoopCount} scoop · ${filledCount}/${flavors.length} rasa dipilih`}
           </p>
         </div>
 
@@ -61,10 +61,10 @@ export default function MobileSummaryBar({
             onClick={onNext}
             disabled={!canProceed}
             className={cn(
-              'flex-shrink-0 flex items-center gap-1.5 px-5 py-3 rounded-[5px] font-nunito font-[800] text-sm transition-colors',
+              'flex-shrink-0 flex items-center gap-1.5 px-5 py-3 rounded-[10px] font-sans font-[800] text-sm transition-colors',
               canProceed
-                ? 'bg-[#FF3EA5] text-white'
-                : 'bg-[#F0F0F0] text-[#BBBBBB] cursor-not-allowed'
+                ? 'bg-[#F2612F] text-white'
+                : 'bg-[#EFE6D4] text-[#9E8D74] cursor-not-allowed'
             )}
           >
             Lanjut
@@ -76,12 +76,12 @@ export default function MobileSummaryBar({
             disabled={!isReadyToAdd || added}
             whileTap={isReadyToAdd ? { scale: 0.97 } : {}}
             className={cn(
-              'flex-shrink-0 flex items-center gap-1.5 px-5 py-3 rounded-[5px] font-nunito font-[800] text-sm transition-colors',
+              'flex-shrink-0 flex items-center gap-1.5 px-5 py-3 rounded-[10px] font-sans font-[800] text-sm transition-colors',
               added
-                ? 'bg-[#3DFFC0] text-[#1A1A2E]'
+                ? 'bg-[#B9C849] text-[#191512]'
                 : isReadyToAdd
-                ? 'bg-[#FF3EA5] text-white'
-                : 'bg-[#F0F0F0] text-[#BBBBBB] cursor-not-allowed'
+                ? 'bg-[#F2612F] text-white'
+                : 'bg-[#EFE6D4] text-[#9E8D74] cursor-not-allowed'
             )}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -95,12 +95,12 @@ export default function MobileSummaryBar({
                 {added ? (
                   <>
                     <Check size={14} strokeWidth={3} />
-                    Added!
+                    Ditambahkan!
                   </>
                 ) : (
                   <>
                     <ShoppingBag size={14} />
-                    Add to Cart
+                    Masuk Keranjang
                   </>
                 )}
               </motion.span>

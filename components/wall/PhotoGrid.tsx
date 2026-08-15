@@ -4,10 +4,11 @@
 // SCOOPZZ! — Photo Grid (SCOOPZZ Wall)
 // ============================================================
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Instagram, Plus } from 'lucide-react'
 import PhotoCard from '@/components/wall/PhotoCard'
+import { gsap, useGSAP } from '@/lib/gsap'
 import type { WallPhoto } from '@/components/wall/PhotoCard'
 import type { CategoryId } from '@/types/product'
 
@@ -36,13 +37,48 @@ export default function PhotoGrid() {
   const [visible, setVisible] = useState(LOAD_MORE_BATCH)
   const shown = MOCK_PHOTOS.slice(0, visible)
   const hasMore = visible < MOCK_PHOTOS.length
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  // GSAP stagger reveal — polaroid tiles pop in one by one.
+  // Runs on mount AND when "Load More" adds tiles; existing revealed
+  // tiles are skipped so they don't flicker/re-animate.
+  useGSAP(
+    () => {
+      const tiles = gridRef.current?.querySelectorAll<HTMLElement>('.wg-tile')
+      if (!tiles || tiles.length === 0) return
+      const fresh = [...tiles].filter((t) => t.dataset.revealed !== '1')
+      if (fresh.length === 0) return
+      gsap.fromTo(
+        fresh,
+        { autoAlpha: 0, y: 40, scale: 0.92, rotate: () => gsap.utils.random(-3, 3) },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          rotate: 0,
+          duration: 0.55,
+          ease: 'back.out(1.6)',
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 82%',
+            once: true,
+          },
+          onComplete: () => fresh.forEach((t) => { t.dataset.revealed = '1' }),
+        }
+      )
+    },
+    { dependencies: [visible] }
+  )
 
   return (
     <div className="space-y-8">
       {/* Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div ref={gridRef} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
         {shown.map((photo, i) => (
-          <PhotoCard key={photo.id} photo={photo} index={i} />
+          <div key={photo.id} className="wg-tile">
+            <PhotoCard photo={photo} index={i} />
+          </div>
         ))}
       </div>
 
@@ -52,10 +88,10 @@ export default function PhotoGrid() {
           <motion.button
             onClick={() => setVisible((v) => v + LOAD_MORE_BATCH)}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 font-nunito font-[800] text-sm px-6 py-3 rounded-[5px] border-2 border-[#1A1A2E] text-[#1A1A2E] hover:bg-[#1A1A2E] hover:text-white transition-colors"
+            className="flex items-center gap-2 font-sans font-[800] text-sm px-6 py-3 rounded-[10px] border-2 border-[#191512] text-[#191512] hover:bg-[#191512] hover:text-white transition-colors"
           >
             <Plus size={15} />
-            Load More
+            Muat Lagi
           </motion.button>
         </div>
       ) : (
@@ -66,14 +102,14 @@ export default function PhotoGrid() {
           viewport={{ once: true }}
           className="flex flex-col items-center gap-3 text-center py-6"
         >
-          <p className="font-nunito text-sm text-[#1A1A2E]/45">
-            You've seen it all! Tag us to be featured 👆
+          <p className="font-sans text-sm text-[#191512]/65">
+            Udah nonton semua! Tag kita biar tampil di sini 👆
           </p>
           <a
             href="https://instagram.com/scoopzz"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 font-nunito font-[800] text-sm px-5 py-2.5 rounded-[5px] bg-[#FF3EA5] text-white hover:bg-[#e0348e] transition-colors"
+            className="flex items-center gap-2 font-sans font-[800] text-sm px-5 py-2.5 rounded-[10px] bg-[#F2612F] text-white hover:bg-[#D1541D] transition-colors"
           >
             <Instagram size={15} />
             Follow @scoopzz

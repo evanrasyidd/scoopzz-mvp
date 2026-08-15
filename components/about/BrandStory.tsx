@@ -8,15 +8,15 @@ import { motion } from 'framer-motion'
 import { staggerContainer, staggerItem } from '@/lib/utils'
 
 const MILESTONES = [
-  { year: '2022', label: 'Started as a pop-up booth at a local bazaar in Depok.' },
-  { year: '2023', label: 'Expanded to 15 flavors, introduced the Scoop Builder concept.' },
-  { year: '2024', label: 'Launched custom orders — ice cream cakes, boxes, and catering.' },
-  { year: '2025', label: 'Full online checkout with QRIS, transfer, and cash on delivery. SCOOPZZ! goes premium.' },
+  { year: '2022', label: 'Mulai dari booth pop-up di bazar lokal Depok.' },
+  { year: '2023', label: 'Nambah ke 15 rasa, perkenalan konsep Scoop Builder.' },
+  { year: '2024', label: 'Buka custom order — kue es krim, scoop box, dan catering.' },
+  { year: '2025', label: 'Checkout online penuh dengan QRIS, transfer, dan cash on delivery. SCOOPZZ! makin premium.' },
 ]
 
 export default function BrandStory() {
   return (
-    <section className="py-16 sm:py-20 bg-[#FAFAFA]" aria-labelledby="story-heading">
+    <section className="py-16 sm:py-20 bg-[#EDE7DC]" aria-labelledby="story-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* Left — copy */}
@@ -28,39 +28,41 @@ export default function BrandStory() {
             className="space-y-6"
           >
             <div>
-              <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#FF3EA5] mb-2">
-                Our Story
+              <p className="inline-block bg-[#191512] text-[#E7C44D] font-mono font-[700] text-[11px] tracking-widest px-3 py-1 rotate-[-1deg] mb-2">
+                CERITA KITA
               </p>
               <h2
                 id="story-heading"
-                className="font-display text-[48px] sm:text-[60px] text-[#1A1A2E] leading-none"
+                className="font-display text-[48px] sm:text-[60px] text-[#191512] leading-[0.9]"
               >
-                WE MAKE
+                KAMI BIKIN
                 <br />
-                BOLD ICE
+                ES KRIM
                 <br />
-                CREAM.
+                BERANI.
               </h2>
             </div>
 
-            <div className="space-y-4 font-nunito text-[#1A1A2E]/65 text-[15px] leading-relaxed max-w-lg">
+            <div className="space-y-4 font-sans text-[#191512]/85 text-[15px] leading-relaxed max-w-lg">
               <p>
-                SCOOPZZ! was born out of one simple frustration: why is ice cream
-                so boring? Vanilla, chocolate, strawberry — the same three flavors
-                everywhere. We said no.
+                SCOOPZZ! lahir dari satu pertanyaan sederhana: kenapa es krim
+                harus monoton? Vanila, cokelat, stroberi — rasa itu-itu aja
+                di mana-mana. Kami bilang tidak.
               </p>
               <p>
-                We started experimenting with flavors that felt more like us —
-                <strong className="text-[#1A1A2E] font-[700]"> Ube Coconut, Corn + Cheese, Salted Egg Yolk</strong>.
-                Weird? Sure. Delicious? Absolutely.
+                Kami mulai bereksperimen dengan rasa yang lebih mencerminkan
+                diri kami —
+                <strong className="text-[#191512] font-[700]"> Ube Coconut, Corn + Cheese, Salted Egg Yolk</strong>.
+                Aneh? Iya. Enak? Pasti.
               </p>
               <p>
-                Now we've got 34 menu items across 7 formats, a fully customizable
-                Scoop Builder, and a catering service that's been to weddings,
-                bazaars, and corporate events. All started from a small booth in Depok.
+                Sekarang kami punya 34 menu dalam 7 format, Scoop Builder yang
+                bisa dikustomisasi total, dan layanan catering yang sudah
+                melayani pernikahan, bazar, dan acara korporat. Semua berawal
+                dari booth kecil di Depok.
               </p>
-              <p className="font-nunito font-[800] text-[#FF3EA5] text-base">
-                Life's too short for boring ice cream.
+              <p className="font-marker text-[#F2612F] text-base rotate-[-1deg]">
+                Hidup terlalu singkat buat es krim yang membosankan.
               </p>
             </div>
           </motion.div>
@@ -73,7 +75,7 @@ export default function BrandStory() {
             viewport={{ once: true }}
             className="space-y-4"
           >
-            <p className="font-nunito font-[800] text-xs uppercase tracking-widest text-[#1A1A2E]/40 mb-5">
+            <p className="inline-block bg-[#191512] text-[#E7C44D] font-mono font-[700] text-[11px] tracking-widest px-3 py-1 rotate-[-1deg] mb-5">
               Timeline
             </p>
             {MILESTONES.map((m, i) => (
@@ -84,17 +86,17 @@ export default function BrandStory() {
               >
                 {/* Year */}
                 <div className="flex flex-col items-center gap-0 flex-shrink-0">
-                  <span className="font-display text-[28px] text-[#FF3EA5] leading-none">
+                  <span className="font-display text-[28px] text-[#F2612F] leading-none">
                     {m.year}
                   </span>
                   {i < MILESTONES.length - 1 && (
-                    <div className="w-0.5 h-8 bg-[#E0E0E0] mt-1" />
+                    <div className="w-0.5 h-8 bg-[#D4C9B5] mt-1" />
                   )}
                 </div>
 
                 {/* Content */}
-                <div className="bg-white border border-[#E0E0E0] rounded-[10px] px-4 py-3 flex-1 mt-1">
-                  <p className="font-nunito text-sm text-[#1A1A2E]/70 leading-relaxed">
+                <div className="bg-[#F7F2E9] border-2 border-[#191512] rounded-[10px] px-4 py-3 flex-1 mt-1 shadow-[4px_4px_0_#191512]">
+                  <p className="font-sans text-sm text-[#191512]/85 leading-relaxed">
                     {m.label}
                   </p>
                 </div>
